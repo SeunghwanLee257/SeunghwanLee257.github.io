@@ -69,8 +69,7 @@
       <div class="page-container page-hero__grid">
         <div>
           <p class="page-eyebrow" data-copy-ko="FHE16 성능 검증" data-copy-en="FHE16 Performance Validation">FHE16 Performance Validation</p>
-          <h1 id="benchmark-title" data-copy-ko="FHE16 연산 성능을 카테고리별로 검증합니다" data-copy-en="Operation-level benchmark validation for FHE16">Operation-level benchmark validation for FHE16</h1>
-          <p class="page-hero__lead" data-copy-ko="FHE16의 연산별 지연 시간과 입력 범위별 성능 흐름을 공개 데이터 기반 차트와 요약 지표로 확인할 수 있습니다." data-copy-en="Explore FHE16 operation latency and input-range performance through public benchmark charts, category controls, and summary metrics.">Explore FHE16 operation latency and input-range performance through public benchmark charts, category controls, and summary metrics.</p>
+          <h1 id="benchmark-title" data-copy-ko="FHE16 연산별 지연 시간" data-copy-en="FHE16 latency by operation">FHE16 latency by operation</h1>
           <div class="page-hero__actions">
             <a class="page-btn page-btn--ghost" href="./traction.html"><span class="material-icons" aria-hidden="true">article</span><span data-copy-ko="관련 논문 보기" data-copy-en="View Papers">View Papers</span></a>
           </div>
@@ -80,7 +79,6 @@
           <div class="page-kpi-grid">
             <div class="page-kpi"><strong>11</strong><span data-copy-ko="연산 카테고리" data-copy-en="operation categories">operation categories</span></div>
             <div class="page-kpi"><strong>2-120</strong><span data-copy-ko="입력 범위 샘플" data-copy-en="input range samples">input range samples</span></div>
-            <div class="page-kpi"><strong>FHE16</strong><span data-copy-ko="회사 보유 기술 성능 근거" data-copy-en="company-owned technical evidence">company-owned technical evidence</span></div>
           </div>
         </aside>
       </div>
@@ -91,8 +89,8 @@
         <div class="page-section-header">
           <div>
             <p class="page-section-kicker" data-copy-ko="Interactive Benchmark" data-copy-en="Interactive Benchmark">Interactive Benchmark</p>
-            <h2 class="page-section-title" data-copy-ko="연산별 지연 시간을 바로 비교" data-copy-en="Compare latency by operation category">Compare latency by operation category</h2>
-            <p class="page-section-desc" data-copy-ko="버전, 실행 전략, 실행 타깃, 카테고리를 선택해 공개 벤치마크를 확인합니다. 현재 수치 데이터는 FHE16 version 1.1 / Latency-first / CPU 조합만 공개되어 있습니다." data-copy-en="Select a version, execution strategy, runtime target, and operation category. Current numeric data is published only for FHE16 version 1.1 / Latency-first / CPU.">Select a version, execution strategy, runtime target, and operation category. Current numeric data is published only for FHE16 version 1.1 / Latency-first / CPU.</p>
+            <h2 class="page-section-title" data-copy-ko="버전·실행 전략·카테고리 선택" data-copy-en="Choose version, strategy and category">Choose version, strategy and category</h2>
+            <p class="page-section-desc" data-copy-ko="공개된 수치는 FHE16 version 1.1 / Latency-first / CPU 조합입니다." data-copy-en="Published numbers cover the FHE16 version 1.1 / Latency-first / CPU combination.">Published numbers cover the FHE16 version 1.1 / Latency-first / CPU combination.</p>
           </div>
         </div>
 
@@ -101,7 +99,6 @@
             <div>
               <p class="page-section-kicker" data-copy-ko="Experiment Computer" data-copy-en="Experiment Computer">Experiment Computer</p>
               <h3 id="benchmark-machine-heading" data-copy-ko="현재 공개 결과는 이 컴퓨터에서 측정했습니다" data-copy-en="Current public results were measured on this computer">Current public results were measured on this computer</h3>
-              <p data-copy-ko="머신별 반복 실험이 추가되면 같은 선택 메뉴에서 데이터셋을 전환할 수 있습니다." data-copy-en="When additional machine runs are added, the same selector can switch the chart dataset.">When additional machine runs are added, the same selector can switch the chart dataset.</p>
             </div>
             <label class="benchmark-machine-select-wrap" for="benchmarkMachineSelect">
               <span data-copy-ko="컴퓨터 선택" data-copy-en="Computer">Computer</span>
@@ -143,7 +140,7 @@
           <div class="benchmark-execution-head">
             <div>
               <p class="page-section-kicker" data-copy-ko="Execution Profile" data-copy-en="Execution Profile">Execution Profile</p>
-              <h3 id="benchmark-execution-heading" data-copy-ko="실행 전략과 타깃을 분리해서 봅니다" data-copy-en="Split the benchmark by strategy and runtime target">Split the benchmark by strategy and runtime target</h3>
+              <h3 id="benchmark-execution-heading" data-copy-ko="실행 전략과 실행 타깃" data-copy-en="Execution strategy and target">Execution strategy and target</h3>
               <p id="benchmarkModeBody">Latency-first assigns the full thread pool to one operation and focuses on minimizing circuit depth and critical path latency.</p>
             </div>
             <div class="benchmark-control-groups">
