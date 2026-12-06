@@ -1,5 +1,12 @@
 (function(){
   var supported = { ko: true, en: true };
+  // English first. The key holds a language the visitor picked (toggle or ?lang=),
+  // shared with the playground; a page load by itself stores nothing.
+  var LANG_KEY = "walllnut-lang";
+
+  function rememberLanguage(lang){
+    try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+  }
 
   function getUrlLanguage(){
     var params = new URLSearchParams(window.location.search);
@@ -9,20 +16,11 @@
 
   function getStoredLanguage(){
     try{
-      var lang = localStorage.getItem("lang");
+      var lang = localStorage.getItem(LANG_KEY);
       return supported[lang] ? lang : null;
     }catch(e){
       return null;
     }
-  }
-
-  function inferLanguage(){
-    var languages = [navigator.language].concat(navigator.languages || []).filter(Boolean);
-    if(languages.some(function(lang){ return /^ko\b/i.test(lang); })) return "ko";
-    try{
-      if(Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Seoul") return "ko";
-    }catch(e){}
-    return "ko";
   }
 
   function setAttrCopy(selector, attrName, setter){
@@ -56,55 +54,48 @@
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
 
-    try{ localStorage.setItem("lang", lang); }catch(e){}
     document.dispatchEvent(new CustomEvent("page:language-changed", { detail: { lang: lang } }));
   }
 
   function initLanguage(){
-    var initial = getUrlLanguage() || getStoredLanguage() || inferLanguage();
+    var fromUrl = getUrlLanguage();
+    if(fromUrl) rememberLanguage(fromUrl);
+    var initial = fromUrl || getStoredLanguage() || "en";
     document.querySelectorAll(".lang-toggle-btn").forEach(function(btn){
       btn.addEventListener("click", function(){
-        applyLanguage(btn.getAttribute("data-lang"));
+        var lang = btn.getAttribute("data-lang");
+        if(!supported[lang]) return;
+        rememberLanguage(lang);
+        applyLanguage(lang);
       });
     });
     applyLanguage(initial);
   }
 
   function initDropdowns(){
-    var dropdowns = Array.prototype.slice.call(document.querySelectorAll(".nav-dropdown"));
-    dropdowns.forEach(function(dropdown){
-      var btn = dropdown.querySelector(".nav-dropdown-btn");
-      var menu = dropdown.querySelector(".nav-dropdown-menu");
-      if(!btn || !menu) return;
-      if(dropdown.getAttribute("data-nav-dropdown-bound") === "true" || btn.getAttribute("data-nav-dropdown-bound") === "true") return;
-      dropdown.setAttribute("data-nav-dropdown-bound", "true");
-      btn.setAttribute("data-nav-dropdown-bound", "true");
-      btn.addEventListener("click", function(event){
-        event.stopPropagation();
-        dropdowns.forEach(function(other){
-          if(other !== dropdown){
-            other.classList.remove("is-open");
-            var otherBtn = other.querySelector(".nav-dropdown-btn");
-            if(otherBtn) otherBtn.setAttribute("aria-expanded", "false");
-          }
-        });
-        var open = dropdown.classList.toggle("is-open");
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
+    var nav = document.querySelector(".top nav");
+    if(!nav) return;
+
+    function closeOutside(event){
+      nav.querySelectorAll("details[open]").forEach(function(group){
+        if(!group.contains(event.target)) group.open = false;
       });
-      menu.querySelectorAll("a").forEach(function(link){
-        link.addEventListener("click", function(){
-          dropdown.classList.remove("is-open");
-          btn.setAttribute("aria-expanded", "false");
-        });
-      });
+    }
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+
+    nav.addEventListener("click", function(event){
+      var link = event.target.closest("details a");
+      if(link) link.closest("details").open = false;
     });
 
-    document.addEventListener("click", function(){
-      dropdowns.forEach(function(dropdown){
-        dropdown.classList.remove("is-open");
-        var btn = dropdown.querySelector(".nav-dropdown-btn");
-        if(btn) btn.setAttribute("aria-expanded", "false");
-      });
+    nav.addEventListener("keydown", function(event){
+      var group = event.target.closest("details[open]");
+      if(event.key === "Escape" && group){
+        group.open = false;
+        group.querySelector("summary").focus();
+        event.preventDefault();
+      }
     });
   }
 

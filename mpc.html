@@ -1,0 +1,145 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>MPC · waLLLnut</title>
+    <link href="asset/logo-filled-orange.ico" rel="icon" />
+    <link href="css/newsroom.css?v=20261207" rel="stylesheet" />
+    <script defer="" src="js/page-ui.js?v=20261207"></script>
+    <link href="https://walllnut.com/mpc.html" rel="canonical" />
+    <meta
+      content="비밀 분산, 가블링, 완전동형암호를 이용한 안전한 다자간 연산(MPC)의 세 가지 방식."
+      name="description"
+    />
+  </head>
+  <body class="text-page">
+    <header class="top">
+      <div class="top-inner">
+        <a aria-label="waLLLnut home" class="brand" href="./"
+          ><img alt="" height="33" src="asset/logo-filled-orange.png" width="33" /><span
+            >waLLLnut</span
+          ></a
+        >
+        <nav aria-label="Main">
+          <details class="nav-dropdown" name="main-nav">
+            <summary data-copy-en="Technology" data-copy-ko="기술">기술</summary>
+            <ul class="nav-dropdown-menu">
+              <li><a href="fhe16.html">FHE16</a></li>
+              <li><a href="stride-pir.html">PIR</a></li>
+              <li><a aria-current="page" href="mpc.html">MPC</a></li>
+            </ul>
+          </details>
+          <details class="nav-dropdown" name="main-nav">
+            <summary data-copy-en="Benchmark" data-copy-ko="벤치마크">벤치마크</summary>
+            <ul class="nav-dropdown-menu">
+              <li><a href="benchmark.html#benchmark-lab">FHE16</a></li>
+              <li><a href="benchmark-pir.html">PIR</a></li>
+              <li><a href="benchmark-mpc.html">MPC</a></li>
+            </ul>
+          </details>
+          <details class="nav-dropdown" name="main-nav">
+            <summary data-copy-ko="회사 소개" data-copy-en="About us">회사 소개</summary>
+            <ul class="nav-dropdown-menu">
+              <li><a href="press.html#news" data-copy-ko="회사 소식" data-copy-en="Company news">회사 소식</a></li>
+              <li><a href="team.html" data-copy-ko="구성원" data-copy-en="Team">구성원</a></li>
+            </ul>
+          </details>
+        </nav>
+        <div aria-label="Language" class="langs" role="group">
+          <button class="lang-toggle-btn" data-lang="ko" type="button">KO</button
+          ><button class="lang-toggle-btn" data-lang="en" type="button">EN</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="block research-section" id="research-and-presentations" aria-labelledby="research-title">
+        <div class="section-head"><h1>MPC</h1></div>
+        <div class="section-head">
+          <h2 id="research-title" data-copy-ko="연구 및 발표" data-copy-en="Research and presentations">연구 및 발표</h2>
+          <a class="source-link" href="research.html" data-copy-ko="전체 목록" data-copy-en="Full list">전체 목록</a>
+        </div>
+        <div class="research-columns">
+          <div>
+            <h3 lang="en">IACR ePrint</h3>
+            <ul class="research-entries">
+              <li><span class="entry-ref">2025/810</span><a lang="en" href="https://eprint.iacr.org/2025/810" rel="noopener noreferrer" target="_blank">Actively Secure MPC in the Dishonest Majority Setting: Achieving Constant Complexity in Online Communication, Computation Per Gate, Rounds, and Private Input Size</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-copy-ko="학술 발표" data-copy-en="Presentations">학술 발표</h3>
+            <ul class="research-entries">
+              <li><span class="entry-ref" data-copy-ko="2025.08.18 · CRYPTO 2025 · 이승환" data-copy-en="2025.08.18 · CRYPTO 2025 · Seunghwan Lee">2025.08.18 · CRYPTO 2025 · 이승환</span><a href="https://iacr.org/submit/files/slides/2025/crypto/crypto2025/634/634_slides.pdf" rel="noopener noreferrer" target="_blank"><span data-copy-ko="부정직한 참여자가 다수인 환경에서의 능동적 보안 MPC" data-copy-en="Actively secure MPC with a dishonest majority">부정직한 참여자가 다수인 환경에서의 능동적 보안 MPC</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="block technical-detail" id="overview">
+        <div class="section-head">
+          <h2 data-copy-ko="안전한 다자간 연산" data-copy-en="Secure multi-party computation">안전한 다자간 연산</h2>
+        </div>
+        <p class="note"
+          data-copy-en="The parties compute an agreed function together while keeping their individual inputs private."
+          data-copy-ko="여러 참여자가 각자의 입력을 비공개로 유지하면서 합의한 함수를 함께 계산한다."
+        >
+          여러 참여자가 각자의 입력을 비공개로 유지하면서 합의한 함수를 함께 계산한다.
+        </p>
+        <div class="news-list mpc-methods">
+          <section class="news-row">
+            <h3>Secret Sharing</h3>
+            <p
+              data-copy-en="Each party splits its input into shares and distributes them. The parties compute on their shares, then combine the output shares to recover the result."
+              data-copy-ko="각 참여자는 입력을 여러 조각으로 나눠 분배한다. 참여자들은 각자 가진 조각으로 계산한 뒤, 결과 조각을 모아 최종 출력값을 복원한다."
+            >
+              각 참여자는 입력을 여러 조각으로 나눠 분배한다. 참여자들은 각자 가진 조각으로 계산한 뒤, 결과 조각을 모아 최종 출력값을 복원한다.
+            </p>
+          </section>
+          <section class="news-row">
+            <h3>Garbling</h3>
+            <p
+              data-copy-en="In a two-party protocol, one party assigns random labels to the two possible values on each wire and encrypts each gate’s truth table. The other party uses the labels for the inputs to evaluate the gates and decode the output."
+              data-copy-ko="두 참여자 중 한쪽이 회로의 각 선에서 0과 1을 나타낼 무작위 라벨을 정하고, 게이트마다 암호화된 표를 만든다. 다른 쪽은 입력에 해당하는 라벨로 표를 차례로 열어 출력값을 구한다."
+            >
+              두 참여자 중 한쪽이 회로의 각 선에서 0과 1을 나타낼 무작위 라벨을 정하고, 게이트마다 암호화된 표를 만든다. 다른 쪽은 입력에 해당하는 라벨로 표를 차례로 열어 출력값을 구한다.
+            </p>
+          </section>
+          <section class="news-row">
+            <h3>FHE-based MPC</h3>
+            <p
+              data-copy-en="With threshold fully homomorphic encryption (FHE), the parties encrypt their inputs under a shared public key. An evaluator computes on the ciphertexts, and a quorum of parties combines partial decryptions to recover the output."
+              data-copy-ko="임계값 완전동형암호(FHE)를 쓰는 경우, 참여자들은 공동 공개키로 각자의 입력을 암호화한다. 평가자가 암호문으로 함수를 계산하면, 정해진 수 이상의 참여자가 부분 복호화 결과를 합쳐 출력값을 복원한다."
+            >
+              임계값 완전동형암호(FHE)를 쓰는 경우, 참여자들은 공동 공개키로 각자의 입력을 암호화한다. 평가자가 암호문으로 함수를 계산하면, 정해진 수 이상의 참여자가 부분 복호화 결과를 합쳐 출력값을 복원한다.
+            </p>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <strong
+          ><span data-copy-en="waLLLnut Co., Ltd." data-copy-ko="월넛 주식회사"
+            >월넛 주식회사</span
+          ></strong
+        >
+        <nav aria-label="Company">
+          <a href="team.html"><span data-copy-en="Team" data-copy-ko="구성원">구성원</span></a
+          ><a href="alumni.html"
+            ><span data-copy-en="Alumni" data-copy-ko="이전 참여자">이전 참여자</span></a
+          ><a href="research.html"
+            ><span data-copy-ko="연구 및 발표" data-copy-en="Research and presentations">연구 및 발표</span></a
+          ><a class="source-link" href="./docs/"
+            ><span data-copy-en="FHE16 docs" data-copy-ko="FHE16 문서">FHE16 문서</span></a
+          >
+        </nav>
+        <a href="mailto:shlee@walllnut.com">shlee@walllnut.com</a>
+        <p class="foot-biz">
+          <span data-copy-ko="사업자등록번호 698-87-03144" data-copy-en="Business Registration No. 698-87-03144">사업자등록번호 698-87-03144</span>
+          <span data-copy-ko="서울특별시 성동구 왕십리로 222 (사근동, 한양대학교)" data-copy-en="222 Wangsimni-ro, Seongdong-gu, Seoul, Republic of Korea">서울특별시 성동구 왕십리로 222 (사근동, 한양대학교)</span>
+          <span>FAX 0504-098-2557</span>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

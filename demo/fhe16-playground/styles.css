@@ -160,7 +160,9 @@ h1 {
 
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
+  min-width: 0;
 }
 
 .field label {
@@ -171,6 +173,7 @@ h1 {
 
 select {
   min-height: 40px;
+  max-width: 100%;
   padding: 0 36px 0 12px;
 }
 

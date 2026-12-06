@@ -25,44 +25,44 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="./js/shared-nav.js?v=20260529" defer></script>
-  <script src="./js/page-ui.js?v=20260901" defer></script>
+  <script src="./js/page-ui.js?v=20261207" defer></script>
   <script src="./js/benchmark-page.js?v=20241221" defer></script>
   <meta name="walllnut-build" content="walllnut-build-20260527-investor-copy-01">
+  <link rel="stylesheet" href="./css/wn-header.css?v=20261207">
 </head>
 <!-- walllnut-build: walllnut-build-20260527-investor-copy-01 -->
 <body class="page-body">
-  <header class="header header-font page-header" role="banner">
-    <div class="header-left">
-      <div class="nav-dropdown" data-dropdown="benchmark">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true"><span data-copy-ko="벤치마크" data-copy-en="Benchmark">Benchmark</span><span class="material-icons nav-dropdown-icon">expand_more</span></button>
-        <nav class="nav-dropdown-menu"><a href="./benchmark.html" data-copy-ko="벤치마크 랩" data-copy-en="Benchmark Lab">Benchmark Lab</a></nav>
-      </div>
-      <div class="nav-dropdown" data-dropdown="vision">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true"><span data-copy-ko="비전" data-copy-en="Vision">Vision</span><span class="material-icons nav-dropdown-icon">expand_more</span></button>
-        <nav class="nav-dropdown-menu"><a href="./vision.html" data-copy-ko="PET 엔진" data-copy-en="PET Engine">PET Engine</a></nav>
-      </div>
-      <div class="nav-dropdown" data-dropdown="solutions">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true"><span data-copy-ko="솔루션" data-copy-en="Solutions">Solutions</span><span class="material-icons nav-dropdown-icon">expand_more</span></button>
-        <nav class="nav-dropdown-menu"><a href="./fhe16.html" data-copy-ko="FHE16" data-copy-en="FHE16">FHE16</a><a href="./track-a.html" data-copy-ko="A. B2C" data-copy-en="A. B2C">A. B2C</a><a href="./track-b.html" data-copy-ko="B. B2B" data-copy-en="B. B2B">B. B2B</a><a href="./track-c.html" data-copy-ko="C. 블록체인" data-copy-en="C. Blockchain">C. Blockchain</a></nav>
-      </div>
-      <div class="nav-dropdown" data-dropdown="team">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true"><span data-copy-ko="팀" data-copy-en="Team">Team</span><span class="material-icons nav-dropdown-icon">expand_more</span></button>
-        <nav class="nav-dropdown-menu" data-shared-nav="team"><a href="./team.html" data-copy-ko="현재 팀" data-copy-en="Current Team">Current Team</a><a href="./alumni.html" data-copy-ko="알럼나이" data-copy-en="Alumni">Alumni</a></nav>
-      </div>
-      <div class="nav-dropdown" data-dropdown="research">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true"><span data-copy-ko="연구" data-copy-en="Research">Research</span><span class="material-icons nav-dropdown-icon">expand_more</span></button>
-        <nav class="nav-dropdown-menu"><a href="./research.html" data-copy-ko="논문 및 연구 성과" data-copy-en="Publications">Publications</a><a href="./press.html" data-copy-ko="언론" data-copy-en="Press">Press</a><a href="./traction.html" data-copy-ko="트랙션" data-copy-en="Traction">Traction</a><a href="http://ccrl.hanyang.ac.kr" target="_blank" rel="noopener noreferrer">HYU CCRL Lab</a></nav>
-      </div>
-      <div class="nav-dropdown" data-dropdown="docs">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true"><span>Docs</span><span class="material-icons nav-dropdown-icon">expand_more</span></button>
-        <nav class="nav-dropdown-menu"><a href="./docs/" target="_blank" rel="noopener noreferrer">FHE16 Docs</a><a href="./docs/#papers" target="_blank" rel="noopener noreferrer">Paper Reviews</a><a href="./docs/#api" target="_blank" rel="noopener noreferrer">FHE16 API</a></nav>
-      </div>
+  <header class="top wn-top">
+    <div class="wn-top-inner">
+      <a aria-label="waLLLnut home" class="wn-brand" href="./"><img alt="" height="33" src="./asset/logo-filled-orange.png" width="33"><span>waLLLnut</span></a>
+      <nav aria-label="Main" class="wn-nav">
+        <details class="wn-dd" name="wn-nav">
+          <summary data-copy-ko="기술" data-copy-en="Technology">Technology</summary>
+          <ul class="wn-dd-menu">
+            <li><a href="./fhe16.html">FHE16</a></li>
+            <li><a href="./stride-pir.html">PIR</a></li>
+            <li><a href="./mpc.html">MPC</a></li>
+          </ul>
+        </details>
+        <details class="wn-dd" name="wn-nav">
+          <summary data-copy-ko="벤치마크" data-copy-en="Benchmark">Benchmark</summary>
+          <ul class="wn-dd-menu">
+            <li><a href="./benchmark.html#benchmark-lab">FHE16</a></li>
+            <li><a href="./benchmark-pir.html">PIR</a></li>
+            <li><a href="./benchmark-mpc.html">MPC</a></li>
+          </ul>
+        </details>
+        <details class="wn-dd" name="wn-nav">
+          <summary data-copy-ko="회사 소개" data-copy-en="About us">About us</summary>
+          <ul class="wn-dd-menu">
+            <li><a href="./press.html#news" data-copy-ko="회사 소식" data-copy-en="Company news">Company news</a></li>
+            <li><a href="./team.html" data-copy-ko="구성원" data-copy-en="Team">Team</a></li>
+          </ul>
+        </details>
+      </nav>
+      <div aria-label="Language" class="wn-langs" role="group"><button class="lang-toggle-btn" data-lang="ko" type="button">KO</button><button class="lang-toggle-btn" data-lang="en" type="button">EN</button></div>
     </div>
-    <div class="header-center"><div class="logo-menus"><a class="page-logo-link" href="./index.html" aria-label="waLLLnut home"><img src="./asset/head-logo.svg" alt="WaLLLnut Logo"></a></div></div>
-    <div class="header-right"><div class="lang-dd header-floating" id="langDropdown"><div class="lang-controls"><div class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-toggle-btn" data-lang="en" aria-pressed="false">eng</button><button type="button" class="lang-toggle-btn is-active" data-lang="ko" aria-pressed="true">ko</button></div></div></div><button type="button" class="header-menu-btn" data-aria-ko="사이드 내비게이션 열기" data-aria-en="Open sidebar navigation" aria-label="Open sidebar navigation" aria-expanded="false"><span class="material-icons" aria-hidden="true">menu</span></button></div>
   </header>
-
-  <aside class="sidebar-menu" id="sidebarMenu" aria-hidden="true"><div class="sidebar-menu-content"><nav class="sidebar-menu-nav sidebar-menu-nav--main" aria-label="Page navigation"><a href="./benchmark.html" class="sidebar-menu-link" data-copy-ko="벤치마크" data-copy-en="Benchmark">Benchmark</a><a href="./vision.html" class="sidebar-menu-link" data-copy-ko="비전" data-copy-en="Vision">Vision</a><a href="./fhe16.html" class="sidebar-menu-link" data-copy-ko="FHE16" data-copy-en="FHE16">FHE16</a><a href="./track-a.html" class="sidebar-menu-link" data-copy-ko="A. B2C" data-copy-en="A. B2C">A. B2C</a><a href="./track-b.html" class="sidebar-menu-link" data-copy-ko="B. B2B" data-copy-en="B. B2B">B. B2B</a><a href="./track-c.html" class="sidebar-menu-link" data-copy-ko="C. 블록체인" data-copy-en="C. Blockchain">C. Blockchain</a><a href="./team.html" class="sidebar-menu-link" data-copy-ko="팀" data-copy-en="Team">Team</a><a href="./alumni.html" class="sidebar-menu-link" data-copy-ko="알럼나이" data-copy-en="Alumni">Alumni</a><a href="./research.html" class="sidebar-menu-link" data-copy-ko="연구" data-copy-en="Research">Research</a><a href="./docs/" class="sidebar-menu-link" target="_blank" rel="noopener noreferrer">Docs</a><a href="./press.html" class="sidebar-menu-link" data-copy-ko="언론" data-copy-en="Press">Press</a><a href="./traction.html" class="sidebar-menu-link" data-copy-ko="트랙션" data-copy-en="Traction">Traction</a></nav><div class="sidebar-menu-gap"></div><p class="sidebar-menu-copyright">© 2025 waLLLnut · All rights reserved.</p></div></aside>
 
   <main class="page-main">
     <section class="page-hero page-hero--benchmark" aria-labelledby="benchmark-title">
@@ -92,7 +92,7 @@
           <div>
             <p class="page-section-kicker" data-copy-ko="Interactive Benchmark" data-copy-en="Interactive Benchmark">Interactive Benchmark</p>
             <h2 class="page-section-title" data-copy-ko="연산별 지연 시간을 바로 비교" data-copy-en="Compare latency by operation category">Compare latency by operation category</h2>
-            <p class="page-section-desc" data-copy-ko="버전, 실행 전략, 실행 타깃, 카테고리를 선택해 공개 벤치마크를 확인합니다. 현재 수치 데이터는 FHE16 version 0.10 / Latency-first / CPU 조합만 공개되어 있습니다." data-copy-en="Select a version, execution strategy, runtime target, and operation category. Current numeric data is published only for FHE16 version 0.10 / Latency-first / CPU.">Select a version, execution strategy, runtime target, and operation category. Current numeric data is published only for FHE16 version 0.10 / Latency-first / CPU.</p>
+            <p class="page-section-desc" data-copy-ko="버전, 실행 전략, 실행 타깃, 카테고리를 선택해 공개 벤치마크를 확인합니다. 현재 수치 데이터는 FHE16 version 1.1 / Latency-first / CPU 조합만 공개되어 있습니다." data-copy-en="Select a version, execution strategy, runtime target, and operation category. Current numeric data is published only for FHE16 version 1.1 / Latency-first / CPU.">Select a version, execution strategy, runtime target, and operation category. Current numeric data is published only for FHE16 version 1.1 / Latency-first / CPU.</p>
           </div>
         </div>
 
@@ -150,7 +150,7 @@
               <div class="benchmark-control-group">
                 <span data-copy-ko="버전" data-copy-en="Version">Version</span>
                 <div class="benchmark-version-grid" role="tablist" aria-label="FHE16 version">
-                  <button class="benchmark-version is-active" type="button" role="tab" aria-selected="true" data-benchmark-version="fhe16-0-10"><strong>FHE16 version 0.10</strong><small data-copy-ko="현재 CPU 데이터셋" data-copy-en="Current CPU dataset">Current CPU dataset</small></button>
+                  <button class="benchmark-version is-active" type="button" role="tab" aria-selected="true" data-benchmark-version="fhe16-1-1"><strong>FHE16 version 1.1</strong><small data-copy-ko="현재 CPU 데이터셋" data-copy-en="Current CPU dataset">Current CPU dataset</small></button>
                   <button class="benchmark-version" type="button" role="tab" aria-selected="false" data-benchmark-version="fhe16-next"><strong data-copy-ko="FHE16 다음 버전" data-copy-en="FHE16 next version">FHE16 next version</strong><small>T.B.D</small></button>
                   <button class="benchmark-version" type="button" role="tab" aria-selected="false" data-benchmark-version="fhe16-hardware"><strong data-copy-ko="FHE16 하드웨어 버전" data-copy-en="FHE16 hardware version">FHE16 hardware version</strong><small>T.B.D</small></button>
                 </div>
@@ -176,7 +176,7 @@
           <dl class="benchmark-mode-grid" aria-label="Execution profile summary">
             <div class="benchmark-mode-item">
               <dt data-copy-ko="버전" data-copy-en="Version">Version</dt>
-              <dd id="benchmarkVersionBody">FHE16 version 0.10</dd>
+              <dd id="benchmarkVersionBody">FHE16 version 1.1</dd>
             </div>
             <div class="benchmark-mode-item">
               <dt data-copy-ko="최적화 기준" data-copy-en="Optimization Focus">Optimization Focus</dt>
@@ -224,7 +224,7 @@
             <section class="benchmark-page-card">
               <p class="page-section-kicker" data-copy-ko="Selected Category" data-copy-en="Selected Category">Selected Category</p>
               <div class="benchmark-metrics">
-                <div class="metric-row"><span data-copy-ko="버전" data-copy-en="Version">Version</span><strong id="benchmarkMetricVersion">FHE16 version 0.10</strong></div>
+                <div class="metric-row"><span data-copy-ko="버전" data-copy-en="Version">Version</span><strong id="benchmarkMetricVersion">FHE16 version 1.1</strong></div>
                 <div class="metric-row"><span data-copy-ko="전략" data-copy-en="Strategy">Strategy</span><strong id="benchmarkMetricMode">Latency-first</strong></div>
                 <div class="metric-row"><span data-copy-ko="타깃" data-copy-en="Target">Target</span><strong id="benchmarkMetricTarget">CPU</strong></div>
                 <div class="metric-row"><span data-copy-ko="카테고리" data-copy-en="Category">Category</span><strong id="benchmarkMetricCategory">ABS</strong></div>
@@ -255,14 +255,10 @@
         </div>
       </div>
     </section>
+      <section class="page-section page-section--tight" id="stridepir"><div class="page-container"><div class="page-section-header"><div><p class="page-section-kicker" data-copy-ko="StridePIR 벤치마크" data-copy-en="StridePIR benchmark">StridePIR benchmark</p><h2 class="page-section-title" data-copy-ko="8 GB DB 조회 1건 20.47ms, 128건 묶음 조회당 1.065ms (RTX A5000 1장)" data-copy-en="One lookup in an 8 GB database: 20.47 ms; 1.065 ms per lookup in batches of 128 (one RTX A5000)">One lookup in an 8 GB database: 20.47 ms; 1.065 ms per lookup in batches of 128 (one RTX A5000)</h2><p class="page-section-desc" data-copy-ko="질의당 통신 259 KiB, 8 GB 상태 갱신 0.40초, 1 GB DB 조회 1건 2.78ms. CPU(Xeon Gold 6240R 1스레드, 1 GiB DB)에서는 서버 응답 234.3ms, 질의 생성 103.0ms, 응답 5,304 B. 측정 조건은 StridePIR 페이지에 있습니다." data-copy-en="259 KiB per query, 0.40 s state update for 8 GB, 2.78 ms per lookup on a 1 GB database. On CPU (Xeon Gold 6240R, 1 thread, 1 GiB database): 234.3 ms server response, 103.0 ms query generation, 5,304 B response. Measurement conditions are on the StridePIR page.">259 KiB per query, 0.40 s state update for 8 GB, 2.78 ms per lookup on a 1 GB database. On CPU (Xeon Gold 6240R, 1 thread, 1 GiB database): 234.3 ms server response, 103.0 ms query generation, 5,304 B response. Measurement conditions are on the StridePIR page.</p><p style="margin-top:16px"><a href="./stride-pir.html#numbers" class="btn-secondary" data-copy-ko="측정 조건과 표 보기 →" data-copy-en="See tables and conditions →">See tables and conditions →</a></p></div></div></div></section>
   </main>
 
-  <footer class="page-footer">
-    <div class="page-container">
-      <span>© 2025 waLLLnut</span>
-      <span data-copy-ko="FHE16 benchmark data supports waLLLnut’s confidential computation engine." data-copy-en="FHE16 benchmark data supports waLLLnut’s confidential computation engine.">FHE16 benchmark data supports waLLLnut’s confidential computation engine.</span>
-    </div>
-  </footer>
+  <footer class="page-footer"><div class="page-container"><span>© 2025 waLLLnut</span><span data-copy-ko="사업자등록번호 698-87-03144 · 서울특별시 성동구 왕십리로 222 (사근동, 한양대학교) · FAX 0504-098-2557" data-copy-en="Business Registration No. 698-87-03144 · 222 Wangsimni-ro, Seongdong-gu, Seoul, Republic of Korea · FAX 0504-098-2557">Business Registration No. 698-87-03144 · 222 Wangsimni-ro, Seongdong-gu, Seoul, Republic of Korea · FAX 0504-098-2557</span></div></footer>
   <div hidden data-walllnut-build="walllnut-build-20260527-investor-copy-01"></div>
 </body>
 </html>

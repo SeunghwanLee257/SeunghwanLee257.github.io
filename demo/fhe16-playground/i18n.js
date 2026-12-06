@@ -1,11 +1,17 @@
 'use strict';
 (function () {
-  const LANG_KEY = 'fhe16-lang';
+  // English first. The key holds a language the visitor picked (toggle or ?lang=),
+  // shared with the main site; a page load by itself stores nothing.
+  const LANG_KEY = 'walllnut-lang';
+
+  function remember(lang) {
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+  }
 
   function applyLang(lang) {
     var isKo = lang === 'ko';
     document.documentElement.classList.toggle('lang-ko', isKo);
-    localStorage.setItem(LANG_KEY, lang);
+    document.documentElement.lang = isKo ? 'ko' : 'en';
 
     // Update toggle button labels
     document.querySelectorAll('.lang-toggle').forEach(function (btn) {
@@ -28,8 +34,9 @@
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.lang-toggle').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var isKo = document.documentElement.classList.contains('lang-ko');
-        applyLang(isKo ? 'en' : 'ko');
+        var next = document.documentElement.classList.contains('lang-ko') ? 'en' : 'ko';
+        remember(next);
+        applyLang(next);
       });
     });
     // init
@@ -44,12 +51,13 @@
   // ?lang=en / ?lang=ko in the URL is treated as an explicit choice and stored.
   try {
     var fromUrl = new URLSearchParams(window.location.search).get('lang');
-    if (fromUrl === 'en' || fromUrl === 'ko') localStorage.setItem(LANG_KEY, fromUrl);
+    if (fromUrl === 'en' || fromUrl === 'ko') remember(fromUrl);
   } catch (e) { /* ignore */ }
 
-  // Apply stored preference immediately (before DOMContentLoaded) to avoid flash
-  var stored = localStorage.getItem(LANG_KEY);
-  if (stored !== 'en') {  // ko-first: default Korean unless user explicitly chose English
+  // Apply the visitor's choice immediately (before DOMContentLoaded) to avoid a flash.
+  var stored = null;
+  try { stored = localStorage.getItem(LANG_KEY); } catch (e) { /* ignore */ }
+  if (stored === 'ko') {  // English unless the visitor picked Korean
     document.documentElement.classList.add('lang-ko');
   }
 }());

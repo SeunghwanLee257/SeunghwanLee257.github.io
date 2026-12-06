@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title data-copy-ko="StridePIR 벤치마크 · waLLLnut" data-copy-en="StridePIR benchmark · waLLLnut">StridePIR 벤치마크 · waLLLnut</title>
+    <meta content="StridePIR의 GPU·CPU 조회 성능과 측정 조건." name="description" />
+    <link href="asset/logo-filled-orange.ico" rel="icon" />
+    <link href="css/newsroom.css?v=20261207" rel="stylesheet" />
+    <script defer="" src="js/page-ui.js?v=20261207"></script>
+    <link href="https://walllnut.com/benchmark-pir.html" rel="canonical" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <a aria-label="waLLLnut home" class="brand" href="./"
+          ><img alt="" height="33" src="asset/logo-filled-orange.png" width="33" /><span
+            >waLLLnut</span
+          ></a
+        >
+        <nav aria-label="Main">
+          <details class="nav-dropdown" name="main-nav">
+            <summary data-copy-en="Technology" data-copy-ko="기술">기술</summary>
+            <ul class="nav-dropdown-menu">
+              <li><a href="fhe16.html">FHE16</a></li>
+              <li><a href="stride-pir.html">PIR</a></li>
+              <li><a href="mpc.html">MPC</a></li>
+            </ul>
+          </details>
+          <details class="nav-dropdown" name="main-nav">
+            <summary data-copy-en="Benchmark" data-copy-ko="벤치마크">벤치마크</summary>
+            <ul class="nav-dropdown-menu">
+              <li><a href="benchmark.html#benchmark-lab">FHE16</a></li>
+              <li><a aria-current="page" href="benchmark-pir.html">PIR</a></li>
+              <li><a href="benchmark-mpc.html">MPC</a></li>
+            </ul>
+          </details>
+          <details class="nav-dropdown" name="main-nav">
+            <summary data-copy-ko="회사 소개" data-copy-en="About us">회사 소개</summary>
+            <ul class="nav-dropdown-menu">
+              <li><a href="press.html#news" data-copy-ko="회사 소식" data-copy-en="Company news">회사 소식</a></li>
+              <li><a href="team.html" data-copy-ko="구성원" data-copy-en="Team">구성원</a></li>
+            </ul>
+          </details>
+        </nav>
+        <div aria-label="Language" class="langs" role="group">
+          <button class="lang-toggle-btn" data-lang="ko" type="button">KO</button
+          ><button class="lang-toggle-btn" data-lang="en" type="button">EN</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="block">
+        <div class="section-head">
+          <h1>StridePIR <span data-copy-en="benchmark" data-copy-ko="벤치마크">벤치마크</span></h1>
+        </div>
+        <div class="measurement-table">
+          <table class="fhe-table">
+            <caption
+              data-copy-en="GPU server · one RTX A5000"
+              data-copy-ko="GPU 서버 · RTX A5000 1장"
+            >
+              GPU 서버 · RTX A5000 1장
+            </caption>
+            <thead>
+              <tr>
+                <th data-copy-en="DB size" data-copy-ko="DB 크기">DB 크기</th>
+                <th data-copy-en="Single lookup (ms)" data-copy-ko="조회 1건 (ms)">
+                  조회 1건 (ms)
+                </th>
+                <th
+                  data-copy-en="Batch of 128, per lookup (ms)"
+                  data-copy-ko="128건 묶음, 조회당 (ms)"
+                >
+                  128건 묶음, 조회당 (ms)
+                </th>
+                <th data-copy-en="Communication per query" data-copy-ko="질의당 통신">
+                  질의당 통신
+                </th>
+                <th data-copy-en="State update (s)" data-copy-ko="상태 갱신 (s)">상태 갱신 (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>8 GB</td>
+                <td>20.47</td>
+                <td>1.065</td>
+                <td>259 KiB</td>
+                <td>0.40</td>
+              </tr>
+              <tr>
+                <td>1 GB</td>
+                <td>2.78</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p
+          class="note"
+          data-copy-en="Measured 2026-10-21. One RTX A5000, ring dimension n=2048, 2-limb, balanced setting (8 GB t=64, 1 GB t=8). Single lookups are the median of 5 runs and batches the median of 3, timed on the host clock with one host thread. 0 decryption failures over 128 queries. 8 GB holds 2^26 buckets of records (20 B key + 40 B value)."
+          data-copy-ko="측정 2026-10-21. RTX A5000 1장, 링 차원 n=2048, 2-limb, balanced 설정(8 GB t=64, 1 GB t=8). 조회 1건은 5회, 묶음은 3회 실행한 중앙값이고 호스트 시계·호스트 스레드 1개로 쟀습니다. 128건 조회 복호 실패 0건. 8 GB는 레코드(키 20 B + 값 40 B) 2^26 버킷입니다."
+        >
+          측정 2026-10-21. RTX A5000 1장, 링 차원 n=2048, 2-limb, balanced 설정(8 GB t=64, 1 GB
+          t=8). 조회 1건은 5회, 묶음은 3회 실행한 중앙값이고 호스트 시계·호스트 스레드 1개로
+          쟀습니다. 128건 조회 복호 실패 0건. 8 GB는 레코드(키 20 B + 값 40 B) 2^26 버킷입니다.
+        </p>
+        <div class="measurement-table">
+          <table class="fhe-table">
+            <caption
+              data-copy-en="CPU server · Intel Xeon Gold 6240R, 1 thread · 1 GiB DB"
+              data-copy-ko="CPU 서버 · Intel Xeon Gold 6240R 1스레드 · 1 GiB DB"
+            >
+              CPU 서버 · Intel Xeon Gold 6240R 1스레드 · 1 GiB DB
+            </caption>
+            <thead>
+              <tr>
+                <th data-copy-en="Item" data-copy-ko="항목">항목</th>
+                <th data-copy-en="Value" data-copy-ko="값">값</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-copy-en="Server response time" data-copy-ko="서버 응답 계산">
+                  서버 응답 계산
+                </td>
+                <td>234.3 ms</td>
+              </tr>
+              <tr>
+                <td data-copy-en="Query generation (client)" data-copy-ko="질의 생성 (클라이언트)">
+                  질의 생성 (클라이언트)
+                </td>
+                <td>103.0 ms</td>
+              </tr>
+              <tr>
+                <td data-copy-en="Response size" data-copy-ko="응답 크기">응답 크기</td>
+                <td>5,304 B</td>
+              </tr>
+              <tr>
+                <td data-copy-en="Offline preparation" data-copy-ko="오프라인 준비">
+                  오프라인 준비
+                </td>
+                <td>58.7 s</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p
+          class="note"
+          data-copy-en="Measured 2026-10-11. Logical 1 GiB database, 64 B records, 8-bit plaintext (p=256, σ=1, n=2048). Median over 16 queries made with fresh secrets, Clang 18.1.3, pinned to one CPU core. Network transfer and request serialization are excluded. The decryption failure probability 2^-129.19 is a model estimate. A full-protocol proof is in progress."
+          data-copy-ko="측정 2026-10-11. 논리 1 GiB DB, 64 B 레코드, 8-bit 평문(p=256, σ=1, n=2048). 새 비밀값으로 만든 질의 16개의 중앙값, Clang 18.1.3, CPU 코어 1개 고정. 네트워크 전송과 요청 직렬화는 시간에서 뺐습니다. 복호 실패확률 2^-129.19는 모델로 추정한 값입니다(전체 프로토콜 증명은 진행 중)."
+        >
+          측정 2026-10-11. 논리 1 GiB DB, 64 B 레코드, 8-bit 평문(p=256, σ=1, n=2048). 새 비밀값으로
+          만든 질의 16개의 중앙값, Clang 18.1.3, CPU 코어 1개 고정. 네트워크 전송과 요청 직렬화는
+          시간에서 뺐습니다. 복호 실패확률 2^-129.19는 모델로 추정한 값입니다(전체 프로토콜 증명은
+          진행 중).
+        </p>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <strong
+          ><span data-copy-en="waLLLnut Co., Ltd." data-copy-ko="월넛 주식회사"
+            >월넛 주식회사</span
+          ></strong
+        >
+        <nav aria-label="Company">
+          <a href="team.html"><span data-copy-en="Team" data-copy-ko="구성원">구성원</span></a
+          ><a href="alumni.html"
+            ><span data-copy-en="Alumni" data-copy-ko="이전 참여자">이전 참여자</span></a
+          ><a href="research.html"
+            ><span data-copy-ko="연구 및 발표" data-copy-en="Research and presentations">연구 및 발표</span></a
+          ><a class="source-link" href="./docs/"
+            ><span data-copy-en="FHE16 docs" data-copy-ko="FHE16 문서">FHE16 문서</span></a
+          >
+        </nav>
+        <a href="mailto:shlee@walllnut.com">shlee@walllnut.com</a>
+        <p class="foot-biz">
+          <span data-copy-ko="사업자등록번호 698-87-03144" data-copy-en="Business Registration No. 698-87-03144">사업자등록번호 698-87-03144</span>
+          <span data-copy-ko="서울특별시 성동구 왕십리로 222 (사근동, 한양대학교)" data-copy-en="222 Wangsimni-ro, Seongdong-gu, Seoul, Republic of Korea">서울특별시 성동구 왕십리로 222 (사근동, 한양대학교)</span>
+          <span>FAX 0504-098-2557</span>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

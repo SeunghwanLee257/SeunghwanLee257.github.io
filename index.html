@@ -1,1059 +1,312 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="waLLLnut builds privacy-preserving intelligence across B2C demand, B2B risk, and blockchain confidential infrastructure." />
-  <meta name="google" content="notranslate">
-  <!-- 캐시 방지 -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-
-  <title>waLLLnut</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>월넛 주식회사 · waLLLnut</title>
+  <meta name="description" content="FHE16 · StridePIR · MPC. IACR ePrint 논문, 학회 발표, 회사 소식.">
   <link rel="canonical" href="https://walllnut.com/">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="waLLLnut: Privacy-Preserving Intelligence">
-  <meta property="og:description" content="Privacy-preserving intelligence for consumer demand, enterprise risk, and blockchain confidential infrastructure.">
-  <meta property="og:site_name" content="waLLLnut">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:url" content="https://walllnut.com/">
-  <meta property="og:image" content="https://walllnut.com/asset/generated/ogp-walllnut.svg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="waLLLnut PET portfolio across B2C, B2B, and blockchain tracks">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="waLLLnut: Privacy-Preserving Intelligence">
-  <meta name="twitter:description" content="Privacy-preserving intelligence for consumer demand, enterprise risk, and blockchain confidential infrastructure.">
-  <meta name="twitter:image" content="https://walllnut.com/asset/generated/ogp-walllnut.svg">
-  <meta name="twitter:image:alt" content="waLLLnut PET portfolio across B2C, B2B, and blockchain tracks">
-
-  <link rel="stylesheet" href="./css/00.tokens.css?v=20260527">
-  <link rel="stylesheet" href="./css/01.base.css?v=20260527">
-  <link rel="stylesheet" href="./css/02.layout.css?v=20260527">
-  <link rel="stylesheet" href="./css/03.components.css?v=20260529">
-  <link rel="stylesheet" href="./css/04.sections.css?v=20260531">
-  <link rel="stylesheet" href="./css/05.i18n.css?v=20260527">
-  <link rel="stylesheet" href="./css/06.utilities.css?v=20260527">
-  <link rel="stylesheet" href="./css/99.overrides.css?v=20260527">
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        screens: {
-          'sm': '480px',
-          'md': '768px',
-          'lg': '1024px',
-          'xl': '1440px',
-        },
-        extend: {
-          colors: {
-            'wn': {
-              'ink': '#191919',
-              'paper': '#FFFFFF',
-              'muted': '#807F7F',
-              'accent': '#FF952D',
-              'accent-dark': '#D86B00',
-              'chip': '#DEDBD8',
-              'bg': '#F2F2F2',
-              'hover': '#FAFAF9',
-            }
-          },
-          fontFamily: {
-            'asap': ['"Asap Condensed"', 'Pretendard', 'sans-serif'],
-            'pretendard': ['Pretendard', 'sans-serif'],
-          },
-          borderRadius: {
-            'wn': '8px',
-            'wn-lg': '16px',
-            'wn-xl': '28px',
-            'wn-full': '999px',
-          },
-          boxShadow: {
-            'wn': '0 6px 24px rgba(0,0,0,0.16)',
-            'wn-btn': '0 8px 20px rgba(216,107,0,.4)',
-          },
-          zIndex: {
-            'header': '100',
-            'dropdown': '400',
-            'modal': '1000',
-            'toast': '1100',
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Chart.js (Plotly 3.5MB -> Chart.js 65KB) -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="icon" href="./asset/logo-filled-orange.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Asap+Condensed:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css">
-
-  <!-- 벤치마킹 버튼 CSS (기본적으로 숨김) -->
   <style>
-    .ecosystem-btn {
-      display: none !important;
-      visibility: hidden !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
-      position: absolute !important;
-      left: -9999px !important;
-      top: -9999px !important;
+    :root{
+      --ink:#17181d; --soft:#62656f; --line:#e4e1db; --paper:#f4f3ef;
+      --navy:#131933; --navy-line:rgba(255,255,255,.12);
+      --orange:#ff952d; --orange-ink:#c95f10; --teal:#14b8a6;
+      --head:75px; --foot:34px; --gap:clamp(8px,1.2vh,14px); --pad:clamp(14px,2.1vh,26px);
     }
-    .ecosystem-btn.is-ready {
-      display: inline-flex !important;
-      visibility: visible !important;
-      opacity: 1 !important;
-      pointer-events: auto !important;
-      position: static !important;
-      left: auto !important;
-      top: auto !important;
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{background:var(--paper);color:var(--ink);font-family:Pretendard,"Noto Sans KR",Arial,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+    a{color:inherit}
+
+    /* header: same three menus as the current site */
+    .wn-top{position:sticky;top:0;z-index:10;height:var(--head);background:#fff;border-bottom:1px solid #ddd8d2}
+    .wn-top-inner{width:min(1168px,calc(100% - 80px));height:100%;margin:0 auto;display:flex;align-items:center;gap:40px}
+    .wn-brand{display:inline-flex;gap:9px;align-items:center;text-decoration:none;color:#221f1d;font:bold 26px/1 Arial,sans-serif;letter-spacing:-1.45px}
+    .wn-brand img{width:33px;height:33px;object-fit:contain}
+    .wn-nav{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);margin-left:auto;white-space:nowrap}
+    .wn-dd{position:relative}
+    .wn-dd summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;padding:10px 0;border-bottom:2px solid transparent;color:#221f1d;font-size:14px;font-weight:650}
+    .wn-dd summary::-webkit-details-marker{display:none}
+    .wn-dd summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+    .wn-dd[open] summary::after{transform:translateY(2px) rotate(225deg)}
+    .wn-dd summary:hover,.wn-dd[open]>summary{border-color:#d66a16}
+    .wn-dd-menu{position:absolute;top:100%;left:0;z-index:1;min-width:8rem;list-style:none;margin:0;padding:4px;background:#fff;border:1px solid #ddd8d2;border-radius:6px;box-shadow:0 5px 14px rgb(34 31 29 / 10%)}
+    .wn-dd-menu a{display:block;padding:10px 12px;color:#221f1d;font-size:14px;font-weight:650;text-decoration:none;border-radius:3px}
+    .wn-dd-menu a:hover,.wn-dd-menu a:focus-visible{background:#f8f7f4;color:#984709}
+    .wn-nav>.wn-dd:last-child .wn-dd-menu{left:auto;right:0}
+    .wn-langs{display:flex;gap:4px;border-left:1px solid #ddd8d2;padding-left:18px}
+    .lang-toggle-btn{border:0;background:none;cursor:pointer;color:#655f59;padding:5px 3px;font:12px/1 Arial,sans-serif}
+    .lang-toggle-btn.is-active{color:#221f1d;font-weight:800;text-decoration:underline;text-decoration-color:#d66a16;text-underline-offset:4px}
+    a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #de711f;outline-offset:3px}
+
+    /* one-screen grid */
+    .home{height:calc(100vh - var(--head) - var(--foot));height:calc(100dvh - var(--head) - var(--foot));display:grid;
+      grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);
+      gap:var(--gap);padding:var(--gap) clamp(12px,2vw,28px)}
+    .tile{position:relative;min-width:0;min-height:0;border-radius:16px;overflow:hidden}
+    .kicker{margin:0;font:800 12px/1 "Asap Condensed",Pretendard,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink)}
+    .tile-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+    .tile-head h2{margin:4px 0 0;font-size:clamp(15px,2vh,19px);font-weight:750;letter-spacing:-.01em}
+    .more{font-size:12.5px;font-weight:650;text-decoration:none;white-space:nowrap;border-bottom:1px solid currentColor}
+
+    /* hero */
+    .hero{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(12px,2.2vh,24px);
+      padding:var(--pad) clamp(18px,2.4vw,36px);color:#fff;
+      background:linear-gradient(90deg,rgba(10,10,10,.80) 0%,rgba(10,10,10,.48) 52%,rgba(10,10,10,.10) 100%),url("./asset/bg/sec01-bg.jpeg") center/cover no-repeat}
+    .hero h1{margin:0;max-width:22em;font-size:clamp(22px,4vh,40px);line-height:1.3;font-weight:600;letter-spacing:-.02em}
+    .tech-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .tech{display:flex;flex-direction:column;gap:clamp(4px,.7vh,7px);padding:clamp(10px,1.5vh,16px) clamp(12px,1.2vw,16px);
+      border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(14,14,16,.58);color:#fff;text-decoration:none}
+    .tech:hover{border-color:rgba(255,255,255,.6)}
+    .tech b{font:800 clamp(13px,1.7vh,15px)/1 "Asap Condensed",Pretendard,sans-serif;letter-spacing:.02em}
+    .tech:nth-child(1) b{color:var(--orange)} .tech:nth-child(2) b{color:var(--teal)} .tech:nth-child(3) b{color:#fff}
+    .tech strong{font-size:clamp(14px,1.9vh,17px);font-weight:700}
+    .tech span{font-size:clamp(11.5px,1.5vh,13px);color:rgba(255,255,255,.74)}
+
+    /* lists (research, news) */
+    .list{list-style:none;margin:0;padding:0;flex:1;min-height:0;display:flex;flex-direction:column}
+    .list li{flex:1;display:flex;min-height:0}
+    .row{flex:1;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;align-items:center;border-top:1px solid var(--line);
+      text-decoration:none;color:inherit;font-size:clamp(12px,1.45vh,13px);min-height:0}
+    .row .id{font:700 12px/1.3 "Asap Condensed",Pretendard,sans-serif;color:var(--soft)}
+    .row .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    a.row:hover .t{text-decoration:underline}
+    .group{margin:clamp(4px,.8vh,8px) 0 2px;font:700 11.5px/1 Pretendard,sans-serif;letter-spacing:.04em;color:var(--soft)}
+
+    /* research */
+    .research{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:clamp(6px,1vh,10px);
+      padding:var(--pad) clamp(16px,1.6vw,24px);background:var(--navy);color:#e8eaf4}
+    .research .kicker{color:var(--orange)}
+    .research .more{color:#fff}
+    .research .count{margin:0;color:#aab0c8;font-size:clamp(12px,1.55vh,13.5px)}
+    .research .group{color:#8f97b8}
+    .research .row{border-top-color:var(--navy-line)}
+    .research .row .id{color:#9aa3c7}
+    .research .tag{margin-left:6px;padding:1px 6px;border-radius:999px;background:rgba(255,149,45,.18);color:var(--orange);font-size:10.5px;font-weight:700}
+    /* talks: one line (date | venue | title | speaker); two lines on tall screens */
+    .research .talks .row{grid-template-columns:5.6em 6.6em minmax(0,1fr) auto;grid-template-areas:"d v t s"}
+    .talks .id{grid-area:d} .talks .venue{grid-area:v} .talks .t{grid-area:t} .talks .s{grid-area:s}
+    .research .venue{font-size:11.5px;font-weight:700;color:#cfd4e8;white-space:nowrap}
+    .research .s{font-size:11.5px;color:#aab0c8;white-space:nowrap}
+    @media (min-height:860px){
+      .research .talks .row{grid-template-columns:auto auto 1fr;grid-template-areas:"t t t" "d v s";row-gap:3px;align-content:center;justify-items:start;column-gap:10px}
+      .talks .t{white-space:normal}
+    }
+
+    /* vision and direction */
+    .directions{grid-column:1;grid-row:2;display:flex;flex-direction:column;gap:clamp(8px,1.2vh,12px);
+      padding:var(--pad) clamp(16px,1.6vw,24px);background:#fff;border:1px solid var(--line)}
+    .dir-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .dir{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:0;
+      padding:clamp(12px,1.6vh,16px);border-radius:12px;overflow:hidden;color:#fff;background-position:center;background-size:cover}
+    .dir::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,12,28,.02) 22%,rgba(9,12,28,.90) 100%)}
+    .dir>*{position:relative}
+    .dir h3{margin:0;font-size:clamp(15px,2vh,18px);font-weight:750}
+    .dir p{margin:0;font-size:clamp(11.5px,1.5vh,13px);line-height:1.45;color:rgba(255,255,255,.84)}
+
+    /* news and team */
+    .side{grid-column:2;grid-row:2;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap);min-height:0}
+    .news{display:flex;flex-direction:column;gap:clamp(6px,1vh,10px);padding:var(--pad) clamp(16px,1.6vw,24px);background:#fff;border:1px solid var(--line)}
+    .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center;
+      padding:clamp(10px,1.4vh,14px) clamp(16px,1.6vw,24px);background:#fff;border:1px solid var(--line)}
+    .member{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none}
+    .member img{flex:none;width:clamp(36px,5vh,46px);height:clamp(36px,5vh,46px);border-radius:50%;object-fit:cover;object-position:center top}
+    .member div{min-width:0}
+    .member strong{display:block;font-size:14px;overflow-wrap:normal}
+    .member span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:11.5px;line-height:1.3;color:var(--soft)}
+    .contact{min-width:0;padding-left:12px;border-left:1px solid var(--line)}
+    .contact span{display:block;font-size:11.5px;color:var(--soft)}
+    .contact a{font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+
+    /* company line */
+    .biz{height:var(--foot);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:14px;
+      padding:0 clamp(12px,2vw,28px);font-size:12px;color:var(--soft)}
+    .biz strong{color:var(--ink);font-weight:700}
+    .biz span+span::before{content:"·";margin-right:14px;color:#b8b4ad}
+
+    /* narrow or short screens: stack and scroll */
+    @media (max-width:1100px),(max-height:600px){
+      .home{height:auto;grid-template-columns:1fr;grid-template-rows:none}
+      .hero,.research,.directions,.side{grid-column:auto;grid-row:auto}
+      .hero{min-height:440px}
+      .list,.list li{flex:none}
+      .row{padding:8px 0;align-items:start}
+      .row .t{white-space:normal}
+      .research .talks .row{grid-template-columns:auto auto 1fr;grid-template-areas:"t t t" "d v s";row-gap:3px;column-gap:10px;justify-items:start}
+      .dir-grid{grid-template-columns:1fr}
+      .dir{min-height:170px}
+      .team{grid-template-columns:1fr 1fr}
+      .biz{height:auto;padding:12px clamp(12px,2vw,28px) 20px;flex-direction:column;row-gap:3px;text-align:center}
+      .biz span+span::before{content:none}
+    }
+    @media (max-width:760px){
+      .wn-top{height:auto}
+      .wn-top-inner{width:calc(100% - 36px);min-height:58px;display:grid;grid-template-columns:1fr auto;gap:0}
+      .wn-brand{min-height:55px;font-size:24px}
+      .wn-brand img{width:29px;height:29px}
+      .wn-langs{grid-column:2;grid-row:1}
+      .wn-nav{grid-column:1/-1;grid-row:2;margin:0;justify-content:space-between;gap:8px;flex-wrap:wrap}
+      .wn-dd summary{padding:8px 0 11px;font-size:13px}
+      .tech-row{grid-template-columns:1fr}
+      .team{grid-template-columns:1fr}
     }
   </style>
-
-  <meta name="walllnut-build" content="walllnut-build-20260527-web3-traction-02">
 </head>
-
-<!-- walllnut-build: walllnut-build-20260527-web3-traction-02 -->
 <body>
-  <header class="header header-font" role="banner">
-    <div class="header-left">
-      <!-- Benchmark Dropdown -->
-      <div class="nav-dropdown" data-dropdown="benchmark">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
-          <span data-i18n="nav.benchmark">Benchmark</span>
-          <span class="material-icons nav-dropdown-icon">expand_more</span>
-        </button>
-        <nav class="nav-dropdown-menu">
-          <a href="./benchmark.html" data-i18n="nav.benchmarkLab">Benchmark Lab</a>
-        </nav>
-      </div>
-
-      <!-- Vision Dropdown -->
-      <div class="nav-dropdown" data-dropdown="vision">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
-          <span data-i18n="nav.vision">Vision</span>
-          <span class="material-icons nav-dropdown-icon">expand_more</span>
-        </button>
-        <nav class="nav-dropdown-menu">
-          <a href="./vision.html" data-i18n="nav.petEngine">PET Engine</a>
-        </nav>
-      </div>
-
-      <!-- Solutions Dropdown -->
-      <div class="nav-dropdown" data-dropdown="solutions">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
-          <span data-i18n="nav.solutions">Solutions</span>
-          <span class="material-icons nav-dropdown-icon">expand_more</span>
-        </button>
-        <nav class="nav-dropdown-menu">
-          <a href="./fhe16.html" data-i18n="nav.solution.fhe16">FHE16</a>
-          <a href="./track-a.html" data-i18n="nav.track.a">A. B2C</a>
-          <a href="./track-b.html" data-i18n="nav.track.b">B. B2B</a>
-          <a href="./track-c.html" data-i18n="nav.track.c">C. Blockchain</a>
-        </nav>
-      </div>
-
-      <!-- Team Dropdown -->
-      <div class="nav-dropdown" data-dropdown="team">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
-          <span data-i18n="nav.team">Team</span>
-          <span class="material-icons nav-dropdown-icon">expand_more</span>
-        </button>
-        <nav class="nav-dropdown-menu" data-shared-nav="team">
-          <a href="./team.html" data-i18n="nav.current">Current Team</a>
-          <a href="./alumni.html" data-i18n="nav.alumni">Alumni</a>
-        </nav>
-      </div>
-
-      <!-- Research Dropdown -->
-      <div class="nav-dropdown" data-dropdown="research">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
-          <span data-i18n="nav.research">Research</span>
-          <span class="material-icons nav-dropdown-icon">expand_more</span>
-        </button>
-        <nav class="nav-dropdown-menu">
-          <a href="./research.html" data-i18n="nav.publications">Publications</a>
-          <a href="./press.html" data-i18n="nav.press">Press</a>
-          <a href="./traction.html" data-i18n="nav.traction">Traction</a>
-          <a href="http://ccrl.hanyang.ac.kr" target="_blank" rel="noopener noreferrer">HYU CCRL Lab</a>
-        </nav>
-      </div>
-      <div class="nav-dropdown" data-dropdown="docs">
-        <button type="button" class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true"><span>Docs</span><span class="material-icons nav-dropdown-icon">expand_more</span></button>
-        <nav class="nav-dropdown-menu"><a href="./docs/" target="_blank" rel="noopener noreferrer">FHE16 Docs</a><a href="./docs/#papers" target="_blank" rel="noopener noreferrer">Paper Reviews</a><a href="./docs/#api" target="_blank" rel="noopener noreferrer">FHE16 API</a></nav>
-      </div>
-    </div>
-
-    <div class="header-center">
-    <div class="logo-menus">
-      <img src="./asset/head-logo.svg" alt="WaLLLnut Logo">
-    </div>
-    </div>
-
-    <div class="header-right">
-
-      <div class="lang-dd header-floating" id="langDropdown">
-      <div class="lang-controls">
-        <div class="lang-toggle" role="group" aria-labelledby="langLabel">
-              <button type="button" class="lang-toggle-btn" data-lang="en" aria-pressed="false">eng</button>
-              <button type="button" class="lang-toggle-btn is-active" data-lang="ko" aria-pressed="true">ko</button>
-            </div>
-          </div>
-        </div>
-
-        <button type="button" class="header-menu-btn" aria-label="Open sidebar navigation" aria-expanded="false">
-          <span class="material-icons" aria-hidden="true">menu</span>
-          </button>
+  <header class="wn-top">
+    <div class="wn-top-inner">
+      <a aria-label="waLLLnut home" class="wn-brand" href="./"><img alt="" height="33" src="./asset/logo-filled-orange.png" width="33"><span>waLLLnut</span></a>
+      <nav aria-label="Main" class="wn-nav">
+        <details class="wn-dd" name="wn-nav">
+          <summary data-ko="기술" data-en="Technology">기술</summary>
+          <ul class="wn-dd-menu">
+            <li><a href="./fhe16.html">FHE16</a></li>
+            <li><a href="./stride-pir.html">PIR</a></li>
+            <li><a href="./mpc.html">MPC</a></li>
+          </ul>
+        </details>
+        <details class="wn-dd" name="wn-nav">
+          <summary data-ko="벤치마크" data-en="Benchmark">벤치마크</summary>
+          <ul class="wn-dd-menu">
+            <li><a href="./benchmark.html#benchmark-lab">FHE16</a></li>
+            <li><a href="./benchmark-pir.html">PIR</a></li>
+            <li><a href="./benchmark-mpc.html">MPC</a></li>
+          </ul>
+        </details>
+        <details class="wn-dd" name="wn-nav">
+          <summary data-ko="회사 소개" data-en="About us">회사 소개</summary>
+          <ul class="wn-dd-menu">
+            <li><a href="./press.html#news" data-ko="회사 소식" data-en="Company news">회사 소식</a></li>
+            <li><a href="./team.html" data-ko="구성원" data-en="Team">구성원</a></li>
+          </ul>
+        </details>
+      </nav>
+      <div aria-label="Language" class="wn-langs" role="group"><button class="lang-toggle-btn" data-lang="ko" type="button">KO</button><button class="lang-toggle-btn" data-lang="en" type="button">EN</button></div>
     </div>
   </header>
 
-  <!-- Sidebar Menu -->
-  <aside class="sidebar-menu" id="sidebarMenu" aria-hidden="true">
-    <div class="sidebar-menu-content">
-      <nav class="sidebar-menu-nav sidebar-menu-nav--main" aria-label="주요 섹션">
-        <a href="./benchmark.html" data-i18n="nav.benchmark" class="sidebar-menu-link">Benchmark</a>
-        <a href="./vision.html" data-i18n="nav.vision" class="sidebar-menu-link">Vision</a>
-        <a href="./fhe16.html" data-i18n="nav.solution.fhe16" class="sidebar-menu-link">FHE16</a>
-        <a href="./track-a.html" data-i18n="nav.track.a" class="sidebar-menu-link">A. B2C</a>
-        <a href="./track-b.html" data-i18n="nav.track.b" class="sidebar-menu-link">B. B2B</a>
-        <a href="./track-c.html" data-i18n="nav.track.c" class="sidebar-menu-link">C. Blockchain</a>
-        <a href="./team.html" data-i18n="nav.team" class="sidebar-menu-link">Team</a>
-        <a href="./alumni.html" data-i18n="nav.alumni" class="sidebar-menu-link">Alumni</a>
-        <a href="./research.html" data-i18n="nav.research" class="sidebar-menu-link">Research</a>
-        <a href="./docs/" class="sidebar-menu-link" target="_blank" rel="noopener noreferrer">Docs</a>
-        <a href="./press.html" data-i18n="nav.press" class="sidebar-menu-link">Press</a>
-        <a href="./traction.html" data-i18n="nav.traction" class="sidebar-menu-link">Traction</a>
-      </nav>
-      <div class="sidebar-menu-gap"></div>
-      <h2 class="sidebar-menu-title" data-i18n="sidebar.archive">Our Archive</h2>
-      <nav class="sidebar-menu-nav" aria-label="Archive links">
-        <a class="sidebar-menu-link" data-modal="alumni-community" data-i18n="sidebar.alumniCommunity" role="button" tabindex="0">Alumni Community</a>
-        <a class="sidebar-menu-link" data-modal="ir" data-i18n="sidebar.ir" role="button" tabindex="0">IR</a>
-      </nav>
-      <div class="sidebar-menu-gap"></div>
-      <h2 class="sidebar-menu-title" data-i18n="sidebar.sns">Our SNS</h2>
-      <nav class="sidebar-menu-nav" aria-label="Social media links">
-        <a href="https://x.com/waLLLnut_co_Inc" target="_blank" rel="noopener noreferrer" class="sidebar-menu-link">x</a>
-        <a href="https://www.linkedin.com/company/108117808/admin/dashboard/" target="_blank" rel="noopener noreferrer" class="sidebar-menu-link">LinkedIn</a>
-        <a href="https://www.youtube.com/channel/UC-0wXSMaQti8Wp71CUlHsQw" target="_blank" rel="noopener noreferrer" class="sidebar-menu-link">YouTube</a>
-        <a href="https://www.instagram.com/walllnut.co.inc/?igsh=MXA5cW9nam1hbnp5OA%3D%3D" target="_blank" rel="noopener noreferrer" class="sidebar-menu-link">Instargram</a>
-      </nav>
-      <div class="sidebar-menu-gap"></div>
-      <p class="sidebar-menu-copyright">© 2025 waLLLnut · All rights reserved.</p>
+  <main class="home">
+    <section class="tile hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" data-ko="가장 민감한 데이터를 그대로 활용합니다<br>— 원본은 한 번도 드러내지 않고" data-en="Put your most sensitive data to work<br>— without ever exposing it.">가장 민감한 데이터를 그대로 활용합니다<br>— 원본은 한 번도 드러내지 않고</h1>
+      <div class="tech-row">
+        <a class="tech" href="./fhe16.html"><b>FHE16</b><strong data-ko="암호문 연산" data-en="Encrypted computation">암호문 연산</strong><span data-ko="부트스트래핑 2.89ms" data-en="Bootstrapping 2.89 ms">부트스트래핑 2.89ms</span></a>
+        <a class="tech" href="./stride-pir.html"><b>StridePIR</b><strong data-ko="비공개 DB 조회" data-en="Private database lookup">비공개 DB 조회</strong><span data-ko="8 GB DB 조회 20.47ms" data-en="8 GB database lookup 20.47 ms">8 GB DB 조회 20.47ms</span></a>
+        <a class="tech" href="./mpc.html"><b>MPC</b><strong data-ko="다자간 비공개 연산" data-en="Private multi-party computation">다자간 비공개 연산</strong><span data-ko="CRYPTO 2025 논문" data-en="CRYPTO 2025 paper">CRYPTO 2025 논문</span></a>
+      </div>
+    </section>
+
+    <section class="tile research" aria-labelledby="research-title">
+      <div class="tile-head">
+        <div><p class="kicker" data-ko="연구 및 발표" data-en="Research">연구 및 발표</p><h2 id="research-title" data-ko="IACR ePrint 논문 5편 · 학회 발표 4건" data-en="5 IACR ePrint papers · 4 talks">IACR ePrint 논문 5편 · 학회 발표 4건</h2></div>
+        <a class="more" href="./research.html" data-ko="전체 보기" data-en="View all">전체 보기</a>
+      </div>
+      <p class="group">IACR ePrint</p>
+      <ul class="list">
+        <li><a class="row" href="https://eprint.iacr.org/2026/269" target="_blank" rel="noopener noreferrer"><span class="id">2026/269</span><span class="t" lang="en">Exact Error Analysis for Blind Rotation in Fully Homomorphic Encryption</span></a></li>
+        <li><a class="row" href="https://eprint.iacr.org/2025/2150" target="_blank" rel="noopener noreferrer"><span class="id">2025/2150</span><span class="t" lang="en">Low-Latency Fully Homomorphic Arithmetic Using Parallel Prefix Group Circuit</span></a></li>
+        <li><a class="row" href="https://eprint.iacr.org/2025/810" target="_blank" rel="noopener noreferrer"><span class="id">2025/810</span><span class="t" lang="en">Actively Secure MPC in the Dishonest Majority Setting<span class="tag">CRYPTO 2025</span></span></a></li>
+        <li><a class="row" href="https://eprint.iacr.org/2024/1916" target="_blank" rel="noopener noreferrer"><span class="id">2024/1916</span><span class="t" lang="en">Fast, Compact and Hardware-Friendly Bootstrapping in less than 3ms</span></a></li>
+        <li><a class="row" href="https://eprint.iacr.org/2022/186" target="_blank" rel="noopener noreferrer"><span class="id">2022/186</span><span class="t" lang="en">Overflow-Detectable Floating-Point Fully Homomorphic Encryption</span></a></li>
+      </ul>
+      <p class="group" data-ko="학회 발표" data-en="Talks">학회 발표</p>
+      <ul class="list talks">
+        <li><a class="row" href="https://privacypreserving.tech/program#stridepir" target="_blank" rel="noopener noreferrer"><span class="id">2026.12.07</span><span class="venue">WPPT 2026</span><span class="t" data-ko="StridePIR로 중간 크기 레코드를 비공개 조회하는 방법" data-en="Private lookup of medium-size records with StridePIR">StridePIR로 중간 크기 레코드를 비공개 조회하는 방법</span><span class="s" data-ko="김도혁" data-en="Dohyuk Kim">김도혁</span></a></li>
+        <li><a class="row" href="https://privacypreserving.tech/program#every-browser-a-coprocessor" target="_blank" rel="noopener noreferrer"><span class="id">2026.12.07</span><span class="venue">WPPT 2026</span><span class="t" data-ko="브라우저 FHE16으로 이더리움의 기밀 연산 재검증" data-en="Re-verifying Ethereum confidential computation with in-browser FHE16">브라우저 FHE16으로 이더리움의 기밀 연산 재검증</span><span class="s" data-ko="이승환" data-en="Seunghwan Lee">이승환</span></a></li>
+        <li><a class="row" href="https://sites.google.com/view/ifac-wc-2026-encrypted/program" target="_blank" rel="noopener noreferrer"><span class="id">2026.08.23</span><span class="venue">IFAC 2026</span><span class="t" data-ko="저지연 완전동형암호와 하드웨어 가속" data-en="Low-latency FHE and hardware acceleration">저지연 완전동형암호와 하드웨어 가속</span><span class="s" data-ko="이승환" data-en="Seunghwan Lee">이승환</span></a></li>
+        <li><a class="row" href="https://iacr.org/submit/files/slides/2025/crypto/crypto2025/634/634_slides.pdf" target="_blank" rel="noopener noreferrer"><span class="id">2025.08.18</span><span class="venue">CRYPTO 2025</span><span class="t" data-ko="부정직한 참여자가 다수인 환경에서의 능동적 보안 MPC" data-en="Actively secure MPC with a dishonest majority">부정직한 참여자가 다수인 환경에서의 능동적 보안 MPC</span><span class="s" data-ko="이승환" data-en="Seunghwan Lee">이승환</span></a></li>
+      </ul>
+    </section>
+
+    <section class="tile directions" aria-labelledby="directions-title">
+      <div class="tile-head">
+        <div><p class="kicker" data-ko="비전과 기술 방향" data-en="Vision and direction">비전과 기술 방향</p><h2 id="directions-title" data-ko="FHE16·StridePIR·MPC를 블록체인·금융·AI에 적용합니다" data-en="Applying FHE16, StridePIR and MPC to blockchain, finance and AI">FHE16·StridePIR·MPC를 블록체인·금융·AI에 적용합니다</h2></div>
+      </div>
+      <div class="dir-grid">
+        <article class="dir" style="background-image:url('./asset/generated/business-chain-photo-v2.jpg')">
+          <h3 data-ko="블록체인" data-en="Blockchain">블록체인</h3>
+          <p data-ko="브라우저 FHE16으로 이더리움 기밀 연산 재검증 · WPPT 2026" data-en="Re-verifying Ethereum confidential computation with in-browser FHE16 · WPPT 2026">브라우저 FHE16으로 이더리움 기밀 연산 재검증 · WPPT 2026</p>
+        </article>
+        <article class="dir" style="background-image:url('./asset/generated/business-risk-photo-v2.jpg')">
+          <h3 data-ko="금융" data-en="Finance">금융</h3>
+          <p data-ko="D-테스트베드 2026 상반기·하반기 선정 · 한국핀테크지원센터" data-en="Selected for D-Testbed in both halves of 2026 · Korea Fintech Support Center">D-테스트베드 2026 상반기·하반기 선정 · 한국핀테크지원센터</p>
+        </article>
+        <article class="dir" style="background-image:url('./asset/generated/tech-fhe16-photo.jpg')">
+          <h3>AI</h3>
+          <p data-ko="FHE16 양자화 CNN 추론 · ICAIIC 2026 논문" data-en="Quantized CNN inference on FHE16 · ICAIIC 2026 paper">FHE16 양자화 CNN 추론 · ICAIIC 2026 논문</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="side">
+      <section class="tile news" aria-labelledby="news-title">
+        <div class="tile-head">
+          <div><p class="kicker" data-ko="회사 소식" data-en="Company news">회사 소식</p><h2 id="news-title" data-ko="2026년 9–12월" data-en="September–December 2026">2026년 9–12월</h2></div>
+          <a class="more" href="./press.html#news" data-ko="전체 보기" data-en="View all">전체 보기</a>
+        </div>
+        <ul class="list">
+          <li><a class="row" href="https://privacypreserving.tech/program" target="_blank" rel="noopener noreferrer"><span class="id">2026.12.07</span><span class="t" data-ko="월넛, 홍콩 WPPT 2026에서 FHE16·StridePIR 발표" data-en="waLLLnut presents FHE16 and StridePIR at WPPT 2026, Hong Kong">월넛, 홍콩 WPPT 2026에서 FHE16·StridePIR 발표</span></a></li>
+          <li><a class="row" href="https://blockchainweek.co.kr/2026/main.do" target="_blank" rel="noopener noreferrer"><span class="id">2026.11.23</span><span class="t" data-ko="월넛, 2026 블록체인 진흥주간 참가" data-en="waLLLnut joins Blockchain Promotion Week 2026">월넛, 2026 블록체인 진흥주간 참가</span></a></li>
+          <li><span class="row"><span class="id">2026.11.13</span><span class="t" data-ko="월넛, 교원창업 IR DAY 참석" data-en="waLLLnut attends the Faculty Startup IR Day">월넛, 교원창업 IR DAY 참석</span></span></li>
+          <li><a class="row" href="https://www.mt.co.kr/industry/2026/11/27/2026112517533967715" target="_blank" rel="noopener noreferrer"><span class="id">2026.11.11</span><span class="t" data-ko="월넛, 혁신성장유형 벤처기업 확인" data-en="waLLLnut certified as an innovation-growth venture company">월넛, 혁신성장유형 벤처기업 확인</span></a></li>
+          <li><a class="row" href="https://www.mt.co.kr/index.php/industry/2026/09/17/2026091618414715952" target="_blank" rel="noopener noreferrer"><span class="id">2026.09.17</span><span class="t" data-ko="월넛, 브라우저용 FHE16 연산 엔진 공개" data-en="waLLLnut releases an FHE16 compute engine for web browsers">월넛, 브라우저용 FHE16 연산 엔진 공개</span></a></li>
+          <li><a class="row" href="https://fintech.or.kr/web/board/boardContentsView.do?board_id=3&amp;contents_id=e403578eea5341c9a786a0af70d9f823" target="_blank" rel="noopener noreferrer"><span class="id">2026.09.16</span><span class="t" data-ko="월넛, 하반기 D-테스트베드 AI전형 선정" data-en="waLLLnut selected for the D-Testbed AI track, second half">월넛, 하반기 D-테스트베드 AI전형 선정</span></a></li>
+        </ul>
+      </section>
+
+      <section class="tile team" aria-label="Team">
+        <a class="member" href="./team.html"><img src="./asset/team/team-CEO.jpg" alt=""><div><strong data-ko="이승환" data-en="Seunghwan Lee">이승환</strong><span data-ko="대표 · CEO" data-en="CEO">대표 · CEO</span></div></a>
+        <a class="member" href="./team.html"><img src="./asset/team/team-CTO.jpg" alt=""><div><strong data-ko="김도혁" data-en="Dohyuk Kim">김도혁</strong><span data-ko="기술총괄 · CTO" data-en="CTO">기술총괄 · CTO</span></div></a>
+        <a class="member" href="./team.html"><img src="./asset/team/team-CSO.jpg" alt=""><div><strong data-ko="신동준" data-en="Dong-Joon Shin">신동준</strong><span data-ko="한양대 교수 · CSO" data-en="Prof., Hanyang · CSO">한양대 교수 · CSO</span></div></a>
+      </section>
     </div>
-  </aside>
-
-  <main id="main" tabindex="-1">
-
-    <!-- 01. Hero -->
-    <section id="sec01" aria-labelledby="hero-heading">
-      <div class="hero vision-hero" data-stage="0">
-      <div class="hero-inner container">
-          <div class="hero-slider" data-hero-slider>
-            <div class="hero-slides">
-              <article class="hero-slide is-active" id="hero-slide-0" data-slide-index="0" aria-hidden="false">
-                <div class="hero-slide-media hero-slide-media--portfolio" aria-hidden="true"></div>
-                <div class="hero-slide-overlay"></div>
-                <div class="hero-slide-content hero-slide-content--split">
-                  <div class="hero-heading-stack">
-                    <div id="hero-heading" class="hero-heading-row" data-i18n="hero.headline" role="heading" aria-level="3">가장 민감한 데이터를 그대로 활용합니다<br>— 원본은 한 번도 드러내지 않고</div>
-                    <div class="hero-track-grid" aria-label="waLLLnut portfolio tracks">
-                      <div class="hero-track-card hero-track-card--a">
-                        <span class="hero-track-kicker">A</span>
-                        <strong data-i18n="hero.track.a.title">B2C Demand Forecasting</strong>
-                        <span data-i18n="hero.track.a.desc">비공개 수요 조사 · 물량/가격 리포트 · 2026 Coming Soon</span>
-                      </div>
-                      <div class="hero-track-card hero-track-card--b">
-                        <span class="hero-track-kicker">B</span>
-                        <strong data-i18n="hero.track.b.title">B2B PET Risk Intelligence</strong>
-                        <span data-i18n="hero.track.b.desc">신원 이상 · 보험/거래 리스크 · PET 기반 FDS</span>
-                      </div>
-                      <div class="hero-track-card hero-track-card--c">
-                        <span class="hero-track-kicker">C</span>
-                        <strong data-i18n="hero.track.c.title">Blockchain Confidential Infrastructure</strong>
-                        <span data-i18n="hero.track.c.desc">암호화 상태 · 검증 가능한 실행 · 개발자 인프라</span>
-                      </div>
-                    </div>
-            </div>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Problem Statement -->
-    <section id="problem" class="problem-section" data-aos="fade-up">
-      <div class="problem-container">
-        <h2 class="problem-label" data-i18n="problem.label">01. Market Problem</h2>
-        <h3 class="problem-title" data-i18n="problem.title">민감 데이터 때문에 멈춘 의사결정을, 원본 공개 없이 계산 가능한 사업 신호로 바꿉니다</h3>
-        <p class="problem-desc" data-i18n="problem.desc">
-          PET는 회사들이 원본 데이터를 서로 보여주지 않고도 필요한 계산만 함께 수행하게 합니다.<br>
-          waLLLnut은 이 엔진을 수요 예측, 리스크 검증, 블록체인 기밀 인프라로 제품화합니다.
-        </p>
-        <div class="problem-grid">
-          <div class="problem-card">
-            <img class="problem-card-image" src="./asset/generated/business-demand-photo-v2.jpg" alt="B2C demand forecasting visual" loading="lazy">
-            <h4 data-i18n="problem.a.title">A. 셀러는 수요가 보이기 전에 가격과 출시 물량을 정해야 합니다</h4>
-            <p data-i18n="problem.a.desc">한정판·팬덤·수집재 시장은 지불 의향이 늦게 드러나 과잉 재고, 과소 생산, 가격 실패가 반복됩니다.</p>
-          </div>
-          <div class="problem-card">
-            <img class="problem-card-image" src="./asset/generated/business-risk-photo-v2.jpg" alt="B2B risk intelligence visual" loading="lazy">
-            <h4 data-i18n="problem.b.title">B. 금융·보험 리스크 신호는 기관 밖으로 나가기 어렵습니다</h4>
-            <p data-i18n="problem.b.desc">보험 청구, 신원, 계좌, 거래 패턴은 함께 보면 더 정확하지만 개인정보와 규제로 원본 공유가 어렵습니다.</p>
-          </div>
-          <div class="problem-card">
-            <img class="problem-card-image" src="./asset/generated/business-chain-photo-v2.jpg" alt="Blockchain confidential infrastructure visual" loading="lazy">
-            <h4 data-i18n="problem.c.title">C. 블록체인은 검증성은 강하지만 민감 업무에는 너무 많이 보입니다</h4>
-            <p data-i18n="problem.c.desc">많은 실제 애플리케이션은 검증성과 기밀성이 함께 필요합니다. 입찰, 신용, 조건, 상태 값이 모두 공개될 수는 없습니다.</p>
-          </div>
-        </div>
-        <div class="problem-cta">
-          <a href="mailto:shlee@walllnut.com" class="btn-secondary" data-i18n="cta.talkToUs">Talk to Us</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02. Vision Narrative -->
-    <section id="sec02" class="dot-bg" aria-label="A/B/C business model overview">
-      <div class="vision-heading">
-        <p class="vision-title" data-i18n="vision.title">
-          One PET Engine, Three Business Tracks
-        </p>
-        <p class="vision-subtitle" data-i18n="vision.subtitle">
-          waLLLnut applies FHE16, MPC, and threshold disclosure to build a staged business:<br>
-          consumer demand intelligence first, enterprise PET risk validation next, and blockchain confidential infrastructure as the scalable layer.
-        </p>
-      </div>
-      <div data-aos="fade-up" data-aos-duration="900" class="goal-wrap business-summary-wrap">
-        <div class="goal-inner business-summary-inner">
-          <div class="summary-topline">
-            <div class="summary-thesis">
-              <h3 data-i18n="summary.headline">One privacy engine, three products.</h3>
-              <p data-i18n="summary.body">The same FHE16 engine powers all three — consumer demand forecasting today, enterprise risk checks next, and on-chain confidentiality as it scales.</p>
-            </div>
-            <div class="summary-status-panel" aria-label="Business status summary">
-              <div class="summary-status-item">
-                <span data-i18n="summary.status.entry.label">Where we start</span>
-                <strong data-i18n="summary.status.entry.value">A. B2C demand</strong>
-              </div>
-              <div class="summary-status-item">
-                <span data-i18n="summary.status.launch.label">Launch status</span>
-                <strong data-i18n="summary.status.launch.value">2026 Coming Soon</strong>
-              </div>
-              <div class="summary-status-item">
-                <span data-i18n="summary.status.engine.label">Core technology</span>
-                <strong data-i18n="summary.status.engine.value">FHE16 runtime + MPC key layer</strong>
-              </div>
-              <div class="summary-status-item">
-                <span data-i18n="summary.status.rule.label">What we guarantee</span>
-                <strong data-i18n="summary.status.rule.value">Raw data does not leave owner</strong>
-              </div>
-              <div class="summary-status-item summary-status-item--wide">
-                <span data-i18n="summary.status.validation.label">Public validation</span>
-                <strong data-i18n="summary.status.validation.value">Solana 3rd · Mantle final-five voting stage · Public GitHub source</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="summary-track-matrix" role="table" aria-label="A/B/C business summary">
-            <div class="summary-matrix-row summary-matrix-head" role="row">
-              <div role="columnheader" data-i18n="summary.table.track">Track</div>
-              <div role="columnheader" data-i18n="summary.table.customer">Customer</div>
-              <div role="columnheader" data-i18n="summary.table.output">Product output</div>
-              <div role="columnheader" data-i18n="summary.table.revenue">Revenue path</div>
-              <div role="columnheader" data-i18n="summary.table.status">Public status</div>
-            </div>
-            <div class="summary-matrix-row" role="row">
-              <div class="summary-track-id" role="cell">
-                <span>A</span>
-                <strong data-i18n="summary.a.title">B2C Demand Forecasting & Allocation</strong>
-              </div>
-              <div class="summary-matrix-cell" role="cell">
-                <span data-i18n="summary.table.customer">Customer</span>
-                <p data-i18n="summary.a.customer">Limited-drop sellers, creators, IP and brand teams</p>
-              </div>
-              <div class="summary-matrix-cell" role="cell">
-                <span data-i18n="summary.table.output">Product output</span>
-                <p data-i18n="summary.a.output">Paid demand report: expected demand, price range, launch quantity, inventory risk</p>
-              </div>
-              <div class="summary-matrix-cell" role="cell">
-                <span data-i18n="summary.table.revenue">Revenue path</span>
-                <p data-i18n="summary.a.revenue">Report fee first; seller tools, transaction fee, premium analytics later</p>
-              </div>
-              <div class="summary-matrix-cell summary-status-cell" role="cell">
-                <span data-i18n="summary.table.status">Public status</span>
-                <p data-i18n="summary.a.status">2026 Coming Soon</p>
-              </div>
-            </div>
-            <div class="summary-matrix-row" role="row">
-              <div class="summary-track-id" role="cell">
-                <span>B</span>
-                <strong data-i18n="summary.b.title">B2B PET Risk Intelligence</strong>
-              </div>
-              <div class="summary-matrix-cell" role="cell">
-                <span data-i18n="summary.table.customer">Customer</span>
-                <p data-i18n="summary.b.customer">Insurers, financial institutions, platforms with fraud exposure</p>
-              </div>
-              <div class="summary-matrix-cell" role="cell">
-                <span data-i18n="summary.table.output">Product output</span>
-                <p data-i18n="summary.b.output">Private cross-check for claims, identity mismatch, FDS, and anomalous transactions</p>
-              </div>
-              <div class="summary-matrix-cell" role="cell">
-                <span data-i18n="summary.table.revenue">Revenue path</span>
-                <p data-i18n="summary.b.revenue">Use-case design first; subscription or per-check pricing after validation</p>
-              </div>
-              <div class="summary-matrix-cell summary-status-cell" role="cell">
-                <span data-i18n="summary.table.status">Public status</span>
-                <p data-i18n="summary.b.status">Use-case validation track</p>
-              </div>
-            </div>
-            <div class="summary-matrix-row" role="row">
-              <div class="summary-track-id" role="cell">
-                <span>C</span>
-                <strong data-i18n="summary.c.title">Blockchain Confidential Infrastructure</strong>
-              </div>
-              <div class="summary-matrix-cell" role="cell">
-                <span data-i18n="summary.table.customer">Customer</span>
-                <p data-i18n="summary.c.customer">Chains, dApps, and infrastructure teams needing confidentiality</p>
-              </div>
-              <div class="summary-matrix-cell" role="cell">
-                <span data-i18n="summary.table.output">Product output</span>
-                <p data-i18n="summary.c.output">Encrypted state, confidential execution, threshold disclosure modules</p>
-              </div>
-              <div class="summary-matrix-cell" role="cell">
-                <span data-i18n="summary.table.revenue">Revenue path</span>
-                <p data-i18n="summary.c.revenue">SDK, integration support, and infrastructure modules</p>
-              </div>
-              <div class="summary-matrix-cell summary-status-cell" role="cell">
-                <span data-i18n="summary.table.status">Public status</span>
-                <p data-i18n="summary.c.status">Solana 3rd · Mantle final-five voting stage</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. Solutions -->
-    <section data-aos="fade-up" data-aos-duration="900" id="sec03" class="container" aria-labelledby="service-label">
-      <h2 id="service-label" class="section-label" data-i18n="section.businessTracks">03. FHE16 Solutions</h2>
-      <div class="solutions-layout solutions-layout--fhe16">
-        <div class="solutions-card" data-solution-card>
-          <div class="solutions-visual" data-solution-visual data-visual="fhe16"><img src="./asset/generated/tech-fhe16-photo-v2.jpg" alt="FHE16 deterministic homomorphic encryption visual" data-solution-image loading="lazy"></div>
-          <div class="solutions-content">
-            <p class="solutions-title" data-solution-title>FHE16 Deterministic Homomorphic Runtime</p>
-            <div class="solutions-body" data-solution-body>
-              Fully homomorphic encryption lets software compute on encrypted values while plaintext stays hidden. FHE16 defines a deterministic 16-bit integer execution spec so compatible implementations return the same result across browser, server, GPU, FPGA, and Python bindings.
-            </div>
-            <p class="solutions-sub" data-solution-sub>LibFHE16Python-compatible · Device-free deterministic output</p>
-          </div>
-        </div>
-        <nav class="solutions-tab-nav" aria-label="Solution categories">
-          <ul>
-            <li><button type="button" class="solutions-tab is-active" data-solution="fhe16" data-i18n="solution.tab.fhe16" aria-selected="true">FHE16</button></li>
-            <li><button type="button" class="solutions-tab" data-solution="browser" data-i18n="solution.tab.browser" aria-selected="false">A. Browser Runtime</button></li>
-            <li><button type="button" class="solutions-tab" data-solution="sdk" data-i18n="solution.tab.sdk" aria-selected="false">B. Device SDK</button></li>
-            <li><button type="button" class="solutions-tab" data-solution="mpc" data-i18n="solution.tab.mpc" aria-selected="false">C. KeyMesh MPC</button></li>
-          </ul>
-        </nav>
-      </div>
-    </section>
-
-    <!-- 02. Technology -->
-    <section data-aos="fade-up" data-aos-duration="900" id="sec04" class="container" aria-labelledby="tech-label">
-      <h2 id="tech-label" class="section-label" data-i18n="section.techMoat">04. Technology Moat</h2>
-
-      <div class="pet-primer" aria-label="PET technology explainer">
-        <div class="pet-primer-intro">
-          <p class="pet-primer-kicker" data-i18n="pet.kicker">PET Primer</p>
-          <h3 data-i18n="pet.title">PET keeps sensitive data useful without making it visible.</h3>
-          <p data-i18n="pet.desc">TEE is the easiest entry point because teams can move familiar code into secure hardware. Cryptographic PET asks harder engineering questions, but it reduces the need to trust a machine operator or hardware boundary.</p>
-        </div>
-        <div class="pet-primer-grid">
-          <article class="pet-lane">
-            <div class="pet-lane-head"><span class="material-icons" aria-hidden="true">memory</span><div><strong>TEE</strong><small data-i18n="pet.tee.kicker">fast entry, hardware trust</small></div></div>
-            <div class="pet-flow"><span data-i18n="pet.tee.step1">Raw data enters enclave</span><span data-i18n="pet.tee.step2">Normal code computes</span><span data-i18n="pet.tee.step3">Result exits</span></div>
-            <p data-i18n="pet.tee.body">Low barrier and fast to prototype. Because many teams can adopt it, long-term differentiation comes from policy, deployment, and trust management rather than the primitive itself.</p>
-          </article>
-          <article class="pet-lane">
-            <div class="pet-lane-head"><span class="material-icons" aria-hidden="true">encrypted</span><div><strong>PET</strong><small data-i18n="pet.crypto.kicker">cryptographic privacy</small></div></div>
-            <div class="pet-flow pet-flow--crypto"><span data-i18n="pet.crypto.step1">Data stays private</span><span data-i18n="pet.crypto.step2">Protocol computes or proves</span><span data-i18n="pet.crypto.step3">Only allowed output is revealed</span></div>
-            <p data-i18n="pet.crypto.body">MPC, PSI, PIR, ZK, FHE, and iO sit in this family. They are harder to build, but the security story is closer to math and protocol design than to a trusted box.</p>
-          </article>
-        </div>
-        <div class="pet-method-grid" aria-label="PET primitive map">
-          <article><span>MPC</span><h4 data-i18n="pet.mpc.title">Joint computation</h4><p data-i18n="pet.mpc.body">Several parties compute one result without exposing each party's input.</p></article>
-          <article><span>PSI</span><h4 data-i18n="pet.psi.title">Private matching</h4><p data-i18n="pet.psi.body">Find overlap between datasets without revealing non-matching records.</p></article>
-          <article><span>PIR</span><h4 data-i18n="pet.pir.title">Private retrieval</h4><p data-i18n="pet.pir.body">A user reads one item without revealing which item was requested.</p></article>
-          <article><span>ZK</span><h4 data-i18n="pet.zk.title">Proof without disclosure</h4><p data-i18n="pet.zk.body">Prove a statement is true without revealing the underlying secret data.</p></article>
-          <article><span>FHE</span><h4 data-i18n="pet.fhe.title">Compute while encrypted</h4><p data-i18n="pet.fhe.body">Hard to implement, but optimized systems can move parts of FHE into practical latency and throughput ranges.</p></article>
-          <article><span>iO</span><h4 data-i18n="pet.io.title">Hide the program</h4><p data-i18n="pet.io.body">The most powerful idea conceptually, but still not practical for product workloads.</p></article>
-        </div>
-        <div class="pet-runway" aria-label="Practicality map">
-          <div class="pet-runway-head"><span data-i18n="pet.runway.left">Low implementation barrier</span><span data-i18n="pet.runway.right">Harder cryptographic engineering</span></div>
-          <div class="pet-runway-grid">
-            <article><strong>TEE</strong><span data-i18n="pet.runway.tee">easy to start</span></article>
-            <article><strong>PSI / PIR</strong><span data-i18n="pet.runway.psi">narrow, usable protocols</span></article>
-            <article><strong>MPC / ZK</strong><span data-i18n="pet.runway.mpc">powerful, workflow-specific</span></article>
-            <article><strong>FHE</strong><span data-i18n="pet.runway.fhe">practical when engineered down</span></article>
-            <article><strong>iO</strong><span data-i18n="pet.runway.io">research-stage</span></article>
-          </div>
-        </div>
-      </div>
-
-      <div class="tech-split" role="group" aria-label="Technology Panels">
-
-        <article class="tech-panel tech-panel--active" id="panel-a" aria-hidden="false">
-          <button type="button" class="tech-panel-trigger" data-tech-target="panel-a" aria-label="View FHE16"></button>
-          <div class="tech-panel-media">
-            <div class="tech-visual tech-visual--fhe" role="img" aria-label="FHE16 encrypted signal flow"><img class="tech-visual-image" src="./asset/generated/tech-fhe16-photo-v2.jpg" alt="FHE16 encrypted computation visual" loading="lazy"></div>
-            </div>
-          <div class="tech-panel-content">
-            <header class="tech-panel-header">
-                <h3 class="tech-title-lg" data-i18n="tech.fhe16.title">FHE16</h3>
-                <p class="tech-subtitle" data-i18n="tech.fhe16.subtitle">A 16-bit integer computation–centric deterministic FHE structure eliminating floating-point operations and ensuring identical results regardless of the execution environment</p>
-            </header>
-            <div class="tech-features-wrap">
-              <span class="tech-chip" data-i18n="tech.keyFeatures">Key Features</span>
-                <ul class="tech-body">
-                <li data-i18n="tech.fhe16.feature1">Elimination of floating-point operations, ensuring identical results regardless of execution environments</li>
-                <li data-i18n="tech.fhe16.feature2">Elimination of floating-point environment-specific error issues</li>
-                <li data-i18n="tech.fhe16.feature3">Ultra-fast 2.89 ms bootstrapping through GINX gate optimization (suitable for real-time and low-latency applications)</li>
-                </ul>
-                </div>
-                <p class="tech-ref"><a href="https://eprint.iacr.org/2024/1916">Reference: ePrint 2024/1916</a></p>
-          </div>
-        </article>
-
-        <article class="tech-panel tech-panel--inactive" id="panel-b" aria-hidden="true">
-          <button type="button" class="tech-panel-trigger" data-tech-target="panel-b" aria-label="View FHE16-based MPC"></button>
-          <div class="tech-panel-media">
-            <div class="tech-visual tech-visual--mpc" role="img" aria-label="MPC and threshold disclosure flow"><img class="tech-visual-image" src="./asset/generated/tech-ssfhe-photo-v2.jpg" alt="SSFHE threshold disclosure visual" loading="lazy"></div>
-          </div>
-          <div class="tech-panel-content">
-            <header class="tech-panel-header">
-                <h3 class="tech-title-lg" data-i18n="tech.mpc.title">FHE16-based MPC (SSFHE)</h3>
-                <p class="tech-subtitle" data-i18n="tech.mpc.subtitle">An efficient MPC that combines FHE16 and CRT-SPDZ, utilizing composite numbers of 16-bit primes as modulus values and effective sampling.</p>
-            </header>
-            <div class="tech-features-wrap">
-              <span class="tech-chip" data-i18n="tech.keyFeatures">Key Features</span>
-                <ul class="tech-body">
-                <li data-i18n="tech.mpc.feature1">O(1) complexity for each of communication, computation, rounds and input size</li>
-                <li data-i18n="tech.mpc.feature2">O(n κ d²) complexity for generation of evaluation key (ev)</li>
-                <li data-i18n="tech.mpc.feature3">CRT-SPDZ–based secure random number and distribution sampling (including Discrete Gaussian)</li>
-                <li data-i18n="tech.mpc.feature4">Circuit Privacy with active security in a dishonest majority setting</li>
-                </ul>
-            </div>
-                <p class="tech-ref"><a href="https://eprint.iacr.org/2024/1916">Reference: ePrint 2024/1916</a></p>
-          </div>
-        </article>
-      </div>
-        <div class="section-detail-action">
-          <a class="section-detail-btn" href="./benchmark.html"><span data-i18n="detail.view">View Details</span><span class="material-icons" aria-hidden="true">arrow_forward</span></a>
-        </div>
-    </section>
-
-    <!-- Comparison Table -->
-    <section id="compare" class="compare-section" data-aos="fade-up">
-      <div class="compare-container">
-        <h2 class="section-label" data-i18n="section.competitive">05. Competitive Position</h2>
-        <h3 class="compare-title" data-i18n="compare.title">Why FHE16 is the common engine behind A/B/C</h3>
-        <div class="compare-table-wrap">
-          <table class="compare-table">
-            <thead>
-              <tr>
-                <th data-i18n="compare.feature">Feature</th>
-                <th class="highlight">FHE16</th>
-                <th data-i18n="compare.standard">Standard Analytics</th>
-                <th>MPC / PSI</th>
-                <th data-i18n="compare.zk">ZK Proofs</th>
-                <th>TEE</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-i18n="compare.rawMin">Raw-data minimization</td>
-                <td class="highlight"><span data-i18n="compare.encryptedDesign">Encrypted by design</span></td>
-                <td><span data-i18n="compare.dataExposed">Data exposed</span></td>
-                <td><span data-i18n="compare.workflowSpecific">Strong, workflow-specific</span></td>
-                <td><span data-i18n="compare.provesStatements">Proves statements</span></td>
-                <td><span data-i18n="compare.hardwareTrust">Hardware trust</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="compare.scoring">Encrypted comparison and scoring</td>
-                <td class="highlight"><span data-i18n="compare.coreFocus">Core focus</span></td>
-                <td><span data-i18n="compare.plaintextOnly">Plaintext only</span></td>
-                <td><span data-i18n="compare.coordination">Possible with coordination</span></td>
-                <td><span data-i18n="compare.heavyLive">Heavy for live scoring</span></td>
-                <td><span data-i18n="compare.fastTrust">Fast, trust-dependent</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="compare.browserPath">Browser / client execution path</td>
-                <td class="highlight"><span data-i18n="compare.wasmPath">FHE16-WASM path</span></td>
-                <td><span data-i18n="compare.easy">Easy</span></td>
-                <td><span data-i18n="compare.dependsProtocol">Depends on protocol</span></td>
-                <td><span data-i18n="compare.proverCost">Prover cost</span></td>
-                <td><span data-i18n="compare.hardwareBound">Hardware-bound</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="compare.enterprisePath">Enterprise validation path</td>
-                <td class="highlight"><span data-i18n="compare.teePsiFhe">TEE -> PSI -> FHE path</span></td>
-                <td><span data-i18n="compare.privacyLimited">Easy but privacy-limited</span></td>
-                <td><span data-i18n="compare.goodMatching">Good for matching</span></td>
-                <td><span data-i18n="compare.auditSpecific">Audit-specific</span></td>
-                <td><span data-i18n="compare.shortBridge">Short-term bridge</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="compare.blockchainFit">Blockchain confidentiality fit</td>
-                <td class="highlight"><span data-i18n="compare.confState">Confidential state and execution</span></td>
-                <td><span data-i18n="compare.publicDefault">Public by default</span></td>
-                <td><span data-i18n="compare.coordinationCost">Coordination cost</span></td>
-                <td><span data-i18n="compare.verificationLayer">Verification layer</span></td>
-                <td><span data-i18n="compare.offchainTrust">Off-chain trust layer</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="compare.crossMarket">Cross-market reuse</td>
-                <td class="highlight"><span data-i18n="compare.sharedEngine">A/B/C shared engine</span></td>
-                <td><span data-i18n="compare.siloed">Siloed systems</span></td>
-                <td><span data-i18n="compare.usecaseSpecific">Use-case specific</span></td>
-                <td><span data-i18n="compare.proofCircuits">Proof circuits per use case</span></td>
-                <td><span data-i18n="compare.vendorSpecific">Vendor-specific</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="section-detail-action">
-          <a class="section-detail-btn" href="./benchmark.html"><span data-i18n="detail.view">View Details</span><span class="material-icons" aria-hidden="true">arrow_forward</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06. Team -->
-    <section data-aos="fade-up" data-aos-duration="900" id="sec06" class="container" aria-labelledby="team-label">
-      <h2 id="team-label" class="section-label" data-i18n="section.team">06. Team</h2>
-      <div class="team-intro">
-        <p class="team-intro-title" data-i18n="team.intro">
-          Research-grade PET execution team<br>
-          turning FHE16 into consumer, enterprise,<br>
-          and blockchain business tracks.
-        </p>
-        </div>
-
-      <div class="team-gallery">
-        <div class="team-slider">
-          <div class="team-window">
-            <ul class="team-track">
-              <li class="team-item">
-        <article class="team-card">
-          <img src="./asset/team/team-CEO.jpg" alt="Seunghwan Lee" class="team-card-photo" loading="lazy">
-          <div class="detail">
-            <div class="detail-text">
-              <h3 class="team-card-name">Seunghwan Lee (CEO)</h3>
-              <span class="team-card-name-kr">이승환</span>
-              <p class="team-card-desc">
-                Ph.D. in Electronic Engineering, Hanyang University; Leads FHE16 R&D<br>
-                한양대 전자공학 박사, FHE16 연구·개발 총괄
-              </p>
-          </div>
-            <div class="sns-link">
-              <a href="https://www.instagram.com/seunghwan832?igsh=MXM3YTBoa2E3NmExcQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
-                <span class="material-icons" aria-hidden="true">photo_camera</span>
-              </a>
-              <a href="https://www.linkedin.com/in/scarrots/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                <span class="material-icons" aria-hidden="true">business_center</span>
-              </a>
-              <a href="https://x.com/Scarrots93" target="_blank" rel="noopener noreferrer" aria-label="X profile">
-                <span class="material-icons" aria-hidden="true">alternate_email</span>
-              </a>
-          </div>
-        </div>
-        </article>
-              </li>
-              <li class="team-item">
-        <article class="team-card">
-          <div class="team-card-photo-wrapper" style="background-image: url('./asset/team/team-CTO.jpg');">
-            <img src="./asset/team/team-CTO.jpg" alt="Dohyuk Kim" class="team-card-photo" loading="lazy">
-          </div>
-          <div class="detail">
-            <div class="detail-text">
-              <h3 class="team-card-name">Dohyuk Kim (CTO)</h3>
-              <span class="team-card-name-kr">김도혁</span>
-              <p class="team-card-desc">
-                Leads FHE16 and MPC Implementation<br>
-                한양대 전자공학 박사과정, FHE 상용화·납품 개발 경험
-              </p>
-          </div>
-            <div class="sns-link">
-              <a href="https://www.instagram.com/dohyuk1000?igsh=djBuYjNjaGNvYmIw" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
-                <span class="material-icons" aria-hidden="true">photo_camera</span>
-              </a>
-              <a aria-label="LinkedIn profile" style="display: none;">
-                <span class="material-icons" aria-hidden="true">business_center</span>
-              </a>
-              <a href="https://x.com/Isley1249" target="_blank" rel="noopener noreferrer" aria-label="X profile">
-                <span class="material-icons" aria-hidden="true">alternate_email</span>
-              </a>
-          </div>
-        </div>
-        </article>
-              </li>
-              <li class="team-item">
-        <article class="team-card">
-          <div class="team-card-photo-wrapper" style="background-image: url('./asset/team/team-CSO.jpg');">
-            <img src="./asset/team/team-CSO.jpg" alt="Dong-Joon Shin" class="team-card-photo" loading="lazy">
-          </div>
-          <div class="detail">
-            <div class="detail-text">
-              <h3 class="team-card-name">Dong-Joon Shin (CSO)</h3>
-              <span class="team-card-name-kr">신동준</span>
-              <p class="team-card-desc">
-                Establishes Academic-Industry Strategies<br>
-                한양대 전자공학 교수, 학계·산업 네트워킹 보유
-              </p>
-          </div>
-            <div class="sns-link">
-              <a href="https://www.linkedin.com/in/djshin73/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                <span class="material-icons" aria-hidden="true">business_center</span>
-              </a>
-              <a href="https://x.com/DJShin73" target="_blank" rel="noopener noreferrer" aria-label="X profile">
-                <span class="material-icons" aria-hidden="true">alternate_email</span>
-              </a>
-          </div>
-        </div>
-        </article>
-              </li>
-              <li class="team-item">
-        <article class="team-card">
-          <img src="./asset/team/team-graphic-designer.jpeg" alt="KiIn Shin" class="team-card-photo" loading="lazy">
-          <div class="detail">
-            <div class="detail-text">
-              <h3 class="team-card-name">KiIn Shin</h3>
-              <span class="team-card-name-kr">신기인</span>
-              <p class="team-card-desc">
-                Marketing Manager and Graphic Designer<br>
-                마케팅 매니저 · 그래픽 디자이너
-              </p>
-          </div>
-            <div class="sns-link">
-              <a aria-label="Instagram profile" style="display: none;">
-                <span class="material-icons" aria-hidden="true">photo_camera</span>
-              </a>
-              <a href="https://www.linkedin.com/in/kiin-shin-67096a378/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                <span class="material-icons" aria-hidden="true">business_center</span>
-              </a>
-              <a href="https://x.com/Shinin60" target="_blank" rel="noopener noreferrer" aria-label="X profile">
-                <span class="material-icons" aria-hidden="true">alternate_email</span>
-              </a>
-          </div>
-        </div>
-        </article>
-              </li>
-              <li class="team-item">
-        <article class="team-card">
-          <img src="./asset/team/team-UIUX-designer.jpg" alt="JiIn Shin" class="team-card-photo" loading="lazy">
-          <div class="detail">
-            <div class="detail-text">
-              <h3 class="team-card-name">JiIn Shin</h3>
-              <span class="team-card-name-kr">신지인</span>
-              <p class="team-card-desc">
-                PR Manager and UIUX Designer<br>
-                PR 매니저 · UI/UX 디자이너
-              </p>
-          </div>
-            <div class="sns-link">
-              <a href="https://www.instagram.com/_jiin880?igsh=MWE1cGcxdW52Ync3ag%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
-                <span class="material-icons" aria-hidden="true">photo_camera</span>
-              </a>
-              <a href="https://www.linkedin.com/in/ji-in-shin-6a896028b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                <span class="material-icons" aria-hidden="true">business_center</span>
-              </a>
-              <a href="https://www.behance.net/sjji86192137" target="_blank" rel="noopener noreferrer" aria-label="Behance profile">
-                <span class="material-icons" aria-hidden="true">palette</span>
-              </a>
-          </div>
-        </div>
-        </article>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Developer Resources -->
-    <section id="developers" class="developers-section" data-aos="fade-up">
-      <div class="developers-container">
-        <h2 class="section-label" data-i18n="section.developers">07. Developer Infrastructure</h2>
-        <h3 class="developers-title" data-i18n="developers.title">Start building confidential workflows with FHE16</h3>
-        <div class="developers-grid">
-          <a href="https://github.com/waLLLnut/FHE16WebAssembly" target="_blank" rel="noopener noreferrer" class="dev-card">
-            <span class="material-icons dev-icon-material" aria-hidden="true">terminal</span>
-            <h4>GitHub</h4>
-            <p data-i18n="developers.github.desc">Explore implementation references and research code</p>
-          </a>
-          <div class="dev-card">
-            <span class="material-icons dev-icon-material" aria-hidden="true">menu_book</span>
-            <h4 data-i18n="developers.docs.title">Documentation</h4>
-            <p data-i18n="developers.docs.desc">Technical guides for PET and confidential computation validation</p>
-          </div>
-          <div class="dev-card">
-            <span class="material-icons dev-icon-material">code</span>
-            <h4>SDK</h4>
-            <p data-i18n="developers.sdk.desc">Libraries and integration modules under staged release</p>
-          </div>
-          <div class="dev-card">
-            <span class="material-icons dev-icon-material">play_circle</span>
-            <h4 data-i18n="developers.playground.title">Playground</h4>
-            <p data-i18n="developers.playground.desc">Browser execution path for encrypted comparison and demos</p>
-          </div>
-        </div>
-        <div class="developer-source-strip" aria-label="Public source links">
-          <a href="https://github.com/SeunghwanLee257/SeunghwanLee257.github.io" target="_blank" rel="noopener noreferrer"><span data-i18n="developers.source.site.label">Website source</span><strong>SeunghwanLee257.github.io</strong></a>
-          <a href="https://github.com/waLLLnut/FHE16-CNN" target="_blank" rel="noopener noreferrer"><span data-i18n="developers.source.demo.label">FHE16 demo</span><strong>FHE16-CNN</strong></a>
-          <a href="https://github.com/waLLLnut/auditable-dark-pool" target="_blank" rel="noopener noreferrer"><span data-i18n="developers.source.web3.label">Web3 prototype</span><strong>Auditable Dark Pool</strong></a>
-        </div>
-        <div class="section-detail-action">
-          <a class="section-detail-btn" href="./docs/#paper-fhe16-bootstrapping"><span data-i18n="detail.view">View Details</span><span class="material-icons" aria-hidden="true">arrow_forward</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Research & Publications -->
-    <section id="research" class="research-section" data-aos="fade-up">
-      <div class="research-container">
-        <div class="research-header">
-          <div class="research-intro">
-            <h2 class="section-label" data-i18n="section.research">08. Research</h2>
-            <h3 class="research-title" data-i18n="research.title">Publications & Academic Collaboration</h3>
-            <p class="research-desc" data-i18n="research.desc">waLLLnut의 FHE16 기술은 한양대학교 Coding & Communication Research Lab(CCRL)와의 긴밀한 산학협력을 통해 개발되었습니다.</p>
-          </div>
-          <div class="research-collab">
-            <div class="collab-card">
-              <div class="collab-logo">
-                <span class="collab-logo-text">HYU</span>
-              </div>
-              <div class="collab-info">
-                <h4>Hanyang University</h4>
-                <p class="collab-lab">Coding & Communication Research Lab</p>
-                <p class="collab-prof">Prof. Dong-Joon Shin (신동준 교수님)</p>
-                <a href="http://ccrl.hanyang.ac.kr" target="_blank" rel="noopener noreferrer" class="collab-link"><span data-i18n="research.visitLab">Visit Lab</span> <span class="material-icons">open_in_new</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="research-papers">
-          <h4 class="papers-title" data-i18n="research.papers">Publications</h4>
-          <div class="papers-grid">
-            <a href="https://eprint.iacr.org/2026/269" target="_blank" rel="noopener noreferrer" class="paper-card">
-              <span class="paper-year">2026</span>
-              <h5 class="paper-title">Exact Error Analysis for Blind Rotation in Fully Homomorphic Encryption</h5>
-              <p class="paper-authors">Sin Kim, Seunghwan Lee, Dohyuk Kim, Dong-Joon Shin</p>
-              <span class="paper-venue">ePrint 2026/269</span>
-            </a>
-            <a href="https://eprint.iacr.org/2025/2150" target="_blank" rel="noopener noreferrer" class="paper-card">
-              <span class="paper-year">2025</span>
-              <h5 class="paper-title">Low-Latency Fully Homomorphic Arithmetic Using Parallel Prefix Group Circuit</h5>
-              <p class="paper-authors">Dohyuk Kim, Sin Kim, Seunghwan Lee, Dong-Joon Shin</p>
-              <span class="paper-venue">ePrint 2025/2150</span>
-            </a>
-            <a href="https://eprint.iacr.org/2025/810" target="_blank" rel="noopener noreferrer" class="paper-card featured">
-              <span class="paper-year">2025</span>
-              <span class="paper-badge">CRYPTO 2025</span>
-              <h5 class="paper-title">Actively Secure MPC in the Dishonest Majority Setting</h5>
-              <p class="paper-authors">Seunghwan Lee, Jaesang Noh, Taejeong Kim, Dohyuk Kim, Dong-Joon Shin</p>
-              <span class="paper-venue">ePrint 2025/810</span>
-            </a>
-            <a href="https://eprint.iacr.org/2024/1916" target="_blank" rel="noopener noreferrer" class="paper-card featured">
-              <span class="paper-year">2024</span>
-              <span class="paper-badge">FHE16</span>
-              <h5 class="paper-title">Fast, Compact and Hardware-Friendly Bootstrapping in less than 3ms</h5>
-              <p class="paper-authors">Seunghwan Lee, Dohyuk Kim, Dong-Joon Shin</p>
-              <span class="paper-venue">ePrint 2024/1916</span>
-            </a>
-            <a href="https://doi.org/10.1109/ACCESS.2024.3351738" target="_blank" rel="noopener noreferrer" class="paper-card">
-              <span class="paper-year">2024</span>
-              <span class="paper-badge">IEEE Access</span>
-              <h5 class="paper-title">Overflow-Detectable Floating-Point Fully Homomorphic Encryption</h5>
-              <p class="paper-authors">Seunghwan Lee, Dong-Joon Shin</p>
-              <span class="paper-venue">IEEE Access 2024 · DOI 10.1109/ACCESS.2024.3351738</span>
-            </a>
-          </div>
-        </div>
-        <div class="section-detail-action">
-          <a class="section-detail-btn" href="./research.html"><span data-i18n="detail.view">View Details</span><span class="material-icons" aria-hidden="true">arrow_forward</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Press & News -->
-    <section id="press" class="press-section" data-aos="fade-up">
-      <div class="press-container">
-        <h2 class="section-label" data-i18n="section.press">09. Press & Media</h2>
-        <h3 class="press-title" data-i18n="press.title">In the News</h3>
-        <div class="press-grid">
-          <a href="https://n.news.naver.com/mnews/article/008/0005345405" target="_blank" rel="noopener noreferrer" class="press-card">
-            <div class="press-card-source">
-              <span class="press-source-name">머니투데이</span>
-            </div>
-            <h4 class="press-card-title">waLLLnut, FHE16 기반 기밀 연산 기술 공개</h4>
-            <p class="press-card-excerpt">완전동형암호(FHE) 기술을 활용한 차세대 프라이버시 솔루션으로 블록체인 업계 주목...</p>
-            <span class="press-card-date">2024.12</span>
-          </a>
-          <a href="https://www.senews.kr/36303" target="_blank" rel="noopener noreferrer" class="press-card">
-            <div class="press-card-source">
-              <span class="press-source-name">사회적경제뉴스</span>
-            </div>
-            <h4 class="press-card-title">한양대 Beyond-G 글로벌 혁신센터, MWC 2026 참가</h4>
-            <p class="press-card-excerpt">AI 기반 무선 통신 혁신 기술 선보여... 디지털 트윈 기반 AI 빔 트래킹 기술 공개</p>
-            <span class="press-card-date">2026.03</span>
-          </a>
-          <a href="https://biz.newdaily.co.kr/site/data/html/2026/02/03/2026020300029.html" target="_blank" rel="noopener noreferrer" class="press-card">
-            <div class="press-card-source">
-              <span class="press-source-name">뉴데일리</span>
-            </div>
-            <h4 class="press-card-title">한양대 Beyond-G 센터, 6G 포럼과 공동연구 MOU</h4>
-            <p class="press-card-excerpt">차세대 통신 생태계 선도... 6G, ISAC, AI-RAN, 양자통신 핵심기술 공동 R&D</p>
-            <span class="press-card-date">2026.02</span>
-          </a>
-        </div>
-        <div class="press-more">
-          <a href="./press.html" class="press-more-btn section-detail-btn"><span data-i18n="detail.view">View Details</span><span class="material-icons" aria-hidden="true">arrow_forward</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="contact-section" data-aos="fade-up">
-      <div class="contact-container contact-container--email">
-        <div class="contact-content contact-content--email">
-          <h2 class="contact-title" data-i18n="contact.title">Contact</h2>
-          <p class="contact-desc" data-i18n="contact.desc">For waLLLnut inquiries, contact us directly.</p>
-          <a href="mailto:shlee@walllnut.com" class="contact-email-link" data-i18n="contact.email">shlee@walllnut.com</a>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <nav class="side-link-stack" aria-label="Quick navigation">
-    <a class="side-link-btn" href="https://x.com/latticawalllnut?s=11" target="_blank" rel="noopener noreferrer" aria-label="Follow LatticA on X">
-      <span class="material-icons" aria-hidden="true">public</span>
-    </a>
-    <a class="side-link-btn" href="./docs/" target="_blank" rel="noopener noreferrer" aria-label="View FHE16 Documentation"><span class="material-icons" aria-hidden="true">menu_book</span></a>
-  </nav>
-
-  <!-- Footer -->
-  <footer id="sec08" class="site-footer-simple" role="contentinfo">
-    <div class="container">
-      <div class="s08-comt-inner footer-simple-inner">
-        <span class="s08-title"><strong>waLLLnut</strong></span>
-        <a class="footer-email" href="mailto:shlee@walllnut.com">shlee@walllnut.com</a>
-        <div class="footer-legal" aria-label="Company information">
-          <p><span data-i18n="footer.bizNo.label">Business Registration No.</span><strong data-i18n="footer.bizNo.value">698-87-03144</strong></p>
-          <p><span data-i18n="footer.location.label">Location</span><strong data-i18n="footer.location.value">222, Wangsimni-ro, Seongdong-gu, Seoul, Republic of Korea</strong></p>
-        </div>
-        <p class="footer-copy">© 2025 waLLLnut · All rights reserved.</p>
-      </div>
-    </div>
+  <footer class="biz" aria-label="Company information">
+    <span><strong data-ko="월넛 주식회사" data-en="waLLLnut Co., Ltd.">월넛 주식회사</strong></span>
+    <span data-ko="사업자등록번호 698-87-03144" data-en="Business Registration No. 698-87-03144">사업자등록번호 698-87-03144</span>
+    <span data-ko="서울특별시 성동구 왕십리로 222 (사근동, 한양대학교)" data-en="222 Wangsimni-ro, Seongdong-gu, Seoul, Republic of Korea">서울특별시 성동구 왕십리로 222 (사근동, 한양대학교)</span>
+    <span>FAX 0504-098-2557</span>
+    <span><a href="mailto:shlee@walllnut.com">shlee@walllnut.com</a></span>
   </footer>
 
-  <!-- SNS Menu (하단 고정) -->
-  <nav class="sns-menu-bottom" id="snsMenu" aria-label="Social media links">
-    <ul class="sns-menu-list">
-      <li>
-        <a href="https://x.com/waLLLnut_co_Inc" target="_blank" rel="noopener noreferrer" class="sns-menu-link" aria-label="Follow on X">
-          <span class="material-icons" aria-hidden="true">alternate_email</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.linkedin.com/company/108117808/admin/dashboard/" target="_blank" rel="noopener noreferrer" class="sns-menu-link" aria-label="Follow on LinkedIn">
-          <span class="material-icons" aria-hidden="true">business_center</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.instagram.com/walllnut.co.inc/?igsh=MXA5cW9nam1hbnp5OA%3D%3D" target="_blank" rel="noopener noreferrer" class="sns-menu-link" aria-label="Follow on Instagram">
-          <span class="material-icons" aria-hidden="true">photo_camera</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.youtube.com/channel/UC-0wXSMaQti8Wp71CUlHsQw" target="_blank" rel="noopener noreferrer" class="sns-menu-link" aria-label="Follow on YouTube">
-          <span class="material-icons" aria-hidden="true">play_circle</span>
-        </a>
-      </li>
-    </ul>
-  </nav>
-
-  <script src="./js/shared-nav.js?v=20260529"></script>
-  <script src="./js/walllnut.bundle.js?v=20260901"></script>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script type="module" src="./js/main.js?v=20260901"></script>
-  
-  <!-- Archive Modal -->
-  <div class="archive-modal" id="archiveModal" role="dialog" aria-labelledby="archiveModalTitle" aria-hidden="true">
-    <div class="archive-modal-overlay"></div>
-    <div class="archive-modal-content">
-      <div class="archive-modal-header">
-        <div class="archive-modal-tabs" role="tablist">
-          <button class="archive-modal-tab is-active" data-tab="alumni" role="tab" aria-selected="true" aria-controls="alumni-panel">Alumni Community</button>
-          <button class="archive-modal-tab" data-tab="ir" role="tab" aria-selected="false" aria-controls="ir-panel">IR</button>
-        </div>
-        <button class="archive-modal-close" aria-label="Close modal">
-          <span class="material-icons" aria-hidden="true">close</span>
-        </button>
-      </div>
-      <div class="archive-modal-body">
-        <div class="archive-modal-panel is-active" id="alumni-panel" role="tabpanel" aria-labelledby="alumni-tab">
-          <ul class="alumni-list">
-            <li class="alumni-item">
-              <div class="txt-detail">
-                <h3 class="alumni-name">Yunsik Ham</h3>
-                <span class="alumni-name-kr">함윤식</span>
-                <p class="alumni-desc">
-                  Lead Blockchain Developer<br>
-                  Experience leading multiple ZK + blockchain projects
-                </p>
-              </div>
-            </li>
-            <li class="alumni-item">
-              <div class="txt-detail">
-                <h3 class="alumni-name">Youngjun Kim</h3>
-                <span class="alumni-name-kr">김영준</span>
-                <p class="alumni-desc">
-                  Cryptography & Server Developer<br>
-                  Experience in LWE coding and network implementation
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="archive-modal-panel" id="ir-panel" role="tabpanel" aria-labelledby="ir-tab">
-          <div class="ir-download-list">
-            <a href="./asset/IR/latticA_IR.pdf" download class="ir-download-btn" target="_blank" rel="noopener noreferrer">
-              <span class="material-icons" aria-hidden="true">download</span>
-              <span class="ir-download-text">IR LatticA</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div hidden data-walllnut-build="walllnut-build-20260527-web3-traction-02"></div>
+  <script>
+    (function () {
+      // English first. 'walllnut-lang' holds a language the visitor picked (toggle or ?lang=),
+      // shared with the rest of the site and the playground.
+      var KEY = 'walllnut-lang';
+      function remember(lang) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
+      function initial() {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q === 'ko' || q === 'en') { remember(q); return q; }
+        try { var s = localStorage.getItem(KEY); if (s === 'ko' || s === 'en') return s; } catch (e) {}
+        return 'en';
+      }
+      function apply(lang) {
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-ko][data-en]').forEach(function (el) { el.innerHTML = el.getAttribute('data-' + lang); });
+        document.querySelectorAll('.row .t').forEach(function (el) { el.title = el.textContent; });
+        document.querySelectorAll('.lang-toggle-btn').forEach(function (b) {
+          var on = b.getAttribute('data-lang') === lang;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      document.querySelectorAll('.lang-toggle-btn').forEach(function (b) {
+        b.addEventListener('click', function () { var l = b.getAttribute('data-lang'); remember(l); apply(l); });
+      });
+      document.addEventListener('click', function (e) {
+        var nav = document.querySelector('.wn-nav');
+        if (nav && !nav.contains(e.target)) nav.querySelectorAll('details[open]').forEach(function (d) { d.open = false; });
+        var link = e.target.closest('.wn-dd a');
+        if (link) link.closest('details').open = false;
+      });
+      apply(initial());
+    })();
+  </script>
 </body>
 </html>

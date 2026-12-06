@@ -22,8 +22,8 @@
   };
 
   var versions = {
-    "fhe16-0-10": {
-      label: { ko: "FHE16 version 0.10", en: "FHE16 version 0.10" },
+    "fhe16-1-1": {
+      label: { ko: "FHE16 version 1.1", en: "FHE16 version 1.1" },
       body: { ko: "현재 공개 벤치마크 버전입니다. 수치 데이터는 Latency-first / CPU 조합만 제공합니다.", en: "Current public benchmark version. Numeric data is available only for Latency-first / CPU." }
     },
     "fhe16-next": {
@@ -83,7 +83,7 @@
   var chart;
   var activeCategory = "ABS";
   var activeMachine = "ccrl-xeon-6240r";
-  var activeVersion = "fhe16-0-10";
+  var activeVersion = "fhe16-1-1";
   var activeMode = "latency";
   var activeTarget = "cpu";
   var lastPoints = [];
@@ -93,7 +93,7 @@
   }
 
   function currentVersion(){
-    return versions[activeVersion] || versions["fhe16-0-10"];
+    return versions[activeVersion] || versions["fhe16-1-1"];
   }
 
   function currentLang(){
@@ -112,12 +112,12 @@
   }
 
   function hasPublishedDataset(){
-    return activeVersion === "fhe16-0-10" && activeMode === "latency" && activeTarget === "cpu";
+    return activeVersion === "fhe16-1-1" && activeMode === "latency" && activeTarget === "cpu";
   }
 
   function datasetLabel(){
     return hasPublishedDataset()
-      ? { ko: "FHE16 v0.10 CPU latency", en: "FHE16 v0.10 CPU latency" }
+      ? { ko: "FHE16 v1.1 CPU latency", en: "FHE16 v1.1 CPU latency" }
       : { ko: "T.B.D", en: "T.B.D" };
   }
 
@@ -147,19 +147,19 @@
     var mode = modes[activeMode] || modes.latency;
     var target = targets[activeTarget] || targets.cpu;
     setText("benchmarkVersionBody", hasPublishedDataset() ? {
-      ko: "FHE16 version 0.10 · Current CPU dataset",
-      en: "FHE16 version 0.10 · Current CPU dataset"
+      ko: "FHE16 version 1.1 · Current CPU dataset",
+      en: "FHE16 version 1.1 · Current CPU dataset"
     } : copy(version.label) + " · T.B.D");
     setText("benchmarkModeBody", mode.body);
     setText("benchmarkModeFocus", mode.focus);
     setText("benchmarkModeParallelism", mode.parallelism);
     setText("benchmarkTargetBody", target.body);
     setText("benchmarkModeStatus", hasPublishedDataset() ? {
-      ko: "FHE16 version 0.10 / Latency-first / CPU 공개 데이터셋",
-      en: "FHE16 version 0.10 / Latency-first / CPU published dataset"
+      ko: "FHE16 version 1.1 / Latency-first / CPU 공개 데이터셋",
+      en: "FHE16 version 1.1 / Latency-first / CPU published dataset"
     } : { ko: "T.B.D", en: "T.B.D" });
     setText("benchmarkDatasetNote", hasPublishedDataset()
-      ? { ko: "FHE16 version 0.10 / Latency-first / CPU 원천 데이터는 data/*.json 파일에 보존되어 있습니다.", en: "The FHE16 version 0.10 / Latency-first / CPU source data remains in the local data/*.json files." }
+      ? { ko: "FHE16 version 1.1 / Latency-first / CPU 원천 데이터는 data/*.json 파일에 보존되어 있습니다.", en: "The FHE16 version 1.1 / Latency-first / CPU source data remains in the local data/*.json files." }
       : { ko: "선택한 조합의 공개 벤치마크는 T.B.D입니다.", en: "Public benchmark data for the selected combination is T.B.D." });
 
     document.querySelectorAll("[data-benchmark-version]").forEach(function(btn){
@@ -343,8 +343,8 @@
     updateChart(points);
     var machine = currentMachine();
     setStatus({
-      ko: activeCategory + " 로드 완료 · FHE16 version 0.10 · " + copy(machine.label) + " · Latency-first / CPU",
-      en: activeCategory + " loaded · FHE16 version 0.10 · " + copy(machine.label) + " · Latency-first / CPU"
+      ko: activeCategory + " 로드 완료 · FHE16 version 1.1 · " + copy(machine.label) + " · Latency-first / CPU",
+      en: activeCategory + " loaded · FHE16 version 1.1 · " + copy(machine.label) + " · Latency-first / CPU"
     });
   }
 
@@ -393,7 +393,8 @@
   function initExecutionControls(){
     document.querySelectorAll("[data-benchmark-version]").forEach(function(btn){
       btn.addEventListener("click", function(){
-        activeVersion = btn.getAttribute("data-benchmark-version") || "fhe16-0-10";
+        activeVersion = btn.getAttribute("data-benchmark-version") || "fhe16-1-1";
+        if(activeVersion === "fhe16-0-10") activeVersion = "fhe16-1-1"; // legacy id alias
         updateExecutionProfile();
         if(lastPoints.length) updateRenderedData(lastPoints);
       });
