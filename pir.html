@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="waLLLnut’s PIR is a single-server private information retrieval protocol: the client encrypts the record index, and the server returns that record as a ciphertext." />
+  <meta name="google" content="notranslate">
+  <title>waLLLnut PIR</title>
+  <link rel="canonical" href="https://walllnut.com/pir.html">
+  <link rel="stylesheet" href="./css/00.tokens.css?v=20241221">
+  <link rel="stylesheet" href="./css/01.base.css?v=20241221">
+  <link rel="stylesheet" href="./css/02.layout.css?v=20241221">
+  <link rel="stylesheet" href="./css/03.components.css?v=20260529">
+  <link rel="stylesheet" href="./css/04.sections.css?v=20241221">
+  <link rel="stylesheet" href="./css/05.i18n.css?v=20241221">
+  <link rel="stylesheet" href="./css/06.utilities.css?v=20241221">
+  <link rel="stylesheet" href="./css/99.overrides.css?v=20241221">
+  <link rel="stylesheet" href="./css/pages.css?v=20241221">
+  <link rel="icon" href="./asset/logo-filled-orange.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Asap+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css">
+  <script src="./js/shared-nav.js?v=20260529" defer></script>
+  <script src="./js/page-ui.js?v=20261207" defer></script>
+  <meta name="walllnut-build" content="walllnut-build-20260527-investor-copy-01">
+  <link rel="stylesheet" href="./css/wn-header.css?v=20261207">
+</head>
+<!-- walllnut-build: walllnut-build-20260527-investor-copy-01 -->
+<body class="page-body">
+  <header class="top wn-top">
+    <div class="wn-top-inner">
+      <a aria-label="waLLLnut home" class="wn-brand" href="./"><img alt="" height="33" src="./asset/logo-filled-orange.png" width="33"><span>waLLLnut</span></a>
+      <nav aria-label="Main" class="wn-nav">
+        <details class="wn-dd" name="wn-nav">
+          <summary data-copy-ko="기술" data-copy-en="Technology">Technology</summary>
+          <ul class="wn-dd-menu">
+            <li><a href="./fhe16.html">FHE16</a></li>
+            <li><a href="./pir.html">PIR</a></li>
+            <li><a href="./mpc.html">MPC</a></li>
+          </ul>
+        </details>
+        <details class="wn-dd" name="wn-nav">
+          <summary data-copy-ko="벤치마크" data-copy-en="Benchmark">Benchmark</summary>
+          <ul class="wn-dd-menu">
+            <li><a href="./benchmark.html#benchmark-lab">FHE16</a></li>
+            <li><a href="./benchmark-pir.html">PIR</a></li>
+            <li><a href="./benchmark-mpc.html">MPC</a></li>
+          </ul>
+        </details>
+        <details class="wn-dd" name="wn-nav">
+          <summary data-copy-ko="회사 소개" data-copy-en="About us">About us</summary>
+          <ul class="wn-dd-menu">
+            <li><a href="./press.html#news" data-copy-ko="회사 소식" data-copy-en="Company news">Company news</a></li>
+            <li><a href="./team.html" data-copy-ko="구성원" data-copy-en="Team">Team</a></li>
+          </ul>
+        </details>
+      </nav>
+      <div aria-label="Language" class="wn-langs" role="group"><button class="lang-toggle-btn" data-lang="ko" type="button">KO</button><button class="lang-toggle-btn" data-lang="en" type="button">EN</button></div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="page-hero page-hero--traction" aria-labelledby="page-title"><div class="page-container page-hero__grid"><div><p class="page-eyebrow" data-copy-ko="PIR" data-copy-en="PIR">PIR</p><h1 id="page-title" data-copy-ko="레코드 번호를 암호화한 채 서버 DB를 조회합니다" data-copy-en="Query a server database with the record index encrypted">Query a server database with the record index encrypted</h1><p class="page-hero__lead" data-copy-ko="월넛의 PIR(Private Information Retrieval)은 서버 한 대로 동작하는 RLWE 기반 프로토콜입니다." data-copy-en="waLLLnut’s PIR (private information retrieval) is a single-server protocol built on RLWE.">waLLLnut’s PIR (private information retrieval) is a single-server protocol built on RLWE.</p>
+      <p class="pir-byline"><span data-copy-ko="저자" data-copy-en="Authors">Authors</span>: Dohyuk Kim, Seunghwan Lee, Dong-Joon Shin</p>
+      <p class="pir-byline"><a href="https://privacypreserving.tech/program" target="_blank" rel="noopener noreferrer" data-copy-ko="WPPT 2026(ASIACRYPT 2026 연계 워크숍) 발표 · 2026.12.07 · 김도혁" data-copy-en="Presented at WPPT 2026 (ASIACRYPT 2026 workshop) · 2026.12.07 · Dohyuk Kim">Presented at WPPT 2026 (ASIACRYPT 2026 workshop) · 2026.12.07 · Dohyuk Kim</a></p>
+      <p style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn-primary" href="mailto:shlee@walllnut.com" data-copy-ko="팀과 상담" data-copy-en="Talk to the team">Talk to the team</a><a class="btn-secondary" href="./benchmark-pir.html" data-copy-ko="조회 속도·통신량 →" data-copy-en="Latency and communication →">Latency and communication →</a></p></div></div></section>
+    <section class="page-section page-section--tight" id="how"><div class="page-container"><div class="page-section-header"><div><p class="page-section-kicker" data-copy-ko="작동 방식" data-copy-en="How it works">How it works</p><h2 class="page-section-title" data-copy-ko="클라이언트가 레코드 번호를 암호화해 보내면, 서버는 그 레코드를 암호문으로 돌려줍니다." data-copy-en="The client sends the record index encrypted, and the server returns that record as a ciphertext.">The client sends the record index encrypted, and the server returns that record as a ciphertext.</h2><p class="page-section-desc" data-copy-ko="서버는 암호화된 번호와 DB 전체의 행렬곱으로 응답을 만듭니다. 조회마다 DB 전체를 읽으므로, 서버의 메모리 접근은 어떤 레코드를 조회하든 같습니다. 응답은 클라이언트의 비밀키로만 복호되고, 복호하면 요청한 레코드가 나옵니다. DB가 바뀌면 서버는 바뀐 레코드만 다시 씁니다." data-copy-en="The server builds the response from a matrix product of the encrypted index and the whole database. Every lookup reads the whole database, so the server’s memory accesses are the same whichever record is requested. Only the client’s secret key decrypts the response, which yields the requested record. When the database changes, the server rewrites only the changed records.">The server builds the response from a matrix product of the encrypted index and the whole database. Every lookup reads the whole database, so the server’s memory accesses are the same whichever record is requested. Only the client’s secret key decrypts the response, which yields the requested record. When the database changes, the server rewrites only the changed records.</p></div></div></div></section>
+    <section class="page-section page-section--tight" id="design"><div class="page-container"><div class="page-section-header"><div><p class="page-section-kicker" data-copy-ko="설계" data-copy-en="Design">Design</p><h2 class="page-section-title" data-copy-ko="각 레코드를 일정한 간격으로 나눠 암호문 여러 개에 저장합니다." data-copy-en="Each record is split at a fixed interval and stored across several ciphertexts.">Each record is split at a fixed interval and stored across several ciphertexts.</h2></div></div><div class="paper-grid"><article class="paper-evidence-card"><div class="card-meta"><span class="card-chip">A</span></div><h3 data-copy-ko="큰 레코드도 같은 패킹 비용" data-copy-en="Same packing cost for larger records">Same packing cost for larger records</h3><p data-copy-ko="레코드가 커지면 암호문마다 채우는 계수가 늘어납니다. 서버가 마지막에 합치는 암호문 수는 DB 배치가 정합니다." data-copy-en="A larger record fills more coefficients in each ciphertext. The number of ciphertexts the server packs at the end is set by the database layout.">A larger record fills more coefficients in each ciphertext. The number of ciphertexts the server packs at the end is set by the database layout.</p></article><article class="paper-evidence-card"><div class="card-meta"><span class="card-chip">B</span></div><h3 data-copy-ko="암호문 한 개 분량의 응답" data-copy-en="A response within one ciphertext">A response within one ciphertext</h3><p data-copy-ko="레코드는 응답 암호문 하나의 앞부분에 모이고, 서버는 레코드가 담긴 부분만 보냅니다. 클라우드는 송신 트래픽에 요금을 매기므로, 응답이 작을수록 조회당 서버 비용이 낮아집니다." data-copy-en="The record lands at the front of one ciphertext, and the server sends only the part that holds it. Cloud providers bill outbound traffic, so a smaller response lowers the per-query server cost.">The record lands at the front of one ciphertext, and the server sends only the part that holds it. Cloud providers bill outbound traffic, so a smaller response lowers the per-query server cost.</p></article><article class="paper-evidence-card"><div class="card-meta"><span class="card-chip">C</span></div><h3 data-copy-ko="클라이언트 통신은 질의와 응답뿐" data-copy-en="Client traffic: query and response only">Client traffic: query and response only</h3><p data-copy-ko="클라이언트는 질의와 키를 올려 보내고 응답을 받습니다. DB가 바뀌어도 클라이언트 쪽 절차는 같습니다." data-copy-en="The client uploads the query and keys and downloads the response. When the database changes, the client’s procedure stays the same.">The client uploads the query and keys and downloads the response. When the database changes, the client’s procedure stays the same.</p></article></div></div></section>
+    <section class="page-section page-section--tight" id="usecases"><div class="page-container"><div class="page-section-header"><div><p class="page-section-kicker" data-copy-ko="적용 사례" data-copy-en="Use cases">Use cases</p></div></div><div class="paper-grid"><article class="paper-evidence-card" id="usecase-rpc"><div class="card-meta"><span class="card-chip" data-copy-ko="8 GB 벤치마크 구성" data-copy-en="8 GB benchmark configuration">8 GB benchmark configuration</span></div><h3 data-copy-ko="지갑 주소를 암호화해 RPC 노드에서 잔고를 조회합니다" data-copy-en="Query a wallet balance from an RPC node with the address encrypted">Query a wallet balance from an RPC node with the address encrypted</h3><p data-copy-ko="RPC 제공자는 어떤 주소가 어떤 IP에서 조회되는지 기록할 수 있습니다. 계정 상태 8 GB(2^26 버킷)를 PIR 서버에 두면 지갑 1건을 질의 2건으로 찾고, 12초 블록마다 바뀐 계정만 갱신합니다." data-copy-en="An RPC provider can log which address is queried from which IP. With 8 GB of account state (2^26 buckets) on a PIR server, one wallet is found with two queries, and only the accounts changed in each 12-second block are refreshed.">An RPC provider can log which address is queried from which IP. With 8 GB of account state (2^26 buckets) on a PIR server, one wallet is found with two queries, and only the accounts changed in each 12-second block are refreshed.</p></article><article class="paper-evidence-card" id="usecase-spam"><div class="card-meta"><span class="card-chip" data-copy-ko="적용 예시" data-copy-en="Application example">Application example</span></div><h3 data-copy-ko="걸려온 번호를 암호화해 서버의 스팸 신고 DB에서 확인합니다" data-copy-en="Check an incoming number against the server’s spam-report database with the number encrypted">Check an incoming number against the server’s spam-report database with the number encrypted</h3><p data-copy-ko="스팸 차단 앱은 수신 번호마다 서버에 조회를 보냅니다. PIR로 조회하면 서버는 암호화된 질의를 받고, 앱이 응답을 복호해 신고 여부를 확인합니다." data-copy-en="Spam-blocking apps send a server lookup for every incoming number. With PIR the server receives an encrypted query, and the app decrypts the response to see whether the number was reported.">Spam-blocking apps send a server lookup for every incoming number. With PIR the server receives an encrypted query, and the app decrypts the response to see whether the number was reported.</p></article></div></div></section>
+    <style>.pir-byline{margin-top:16px}.pir-byline+.pir-byline{margin-top:6px}.pir-byline a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media (min-width:981px){#design .paper-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
+  </main>
+  <footer class="page-footer"><div class="page-container"><span>© 2025 waLLLnut</span><span data-copy-ko="사업자등록번호 698-87-03144 · 서울특별시 성동구 왕십리로 222 (사근동, 한양대학교) · FAX 0504-098-2557" data-copy-en="Business Registration No. 698-87-03144 · 222 Wangsimni-ro, Seongdong-gu, Seoul, Republic of Korea · FAX 0504-098-2557">Business Registration No. 698-87-03144 · 222 Wangsimni-ro, Seongdong-gu, Seoul, Republic of Korea · FAX 0504-098-2557</span></div></footer>
+  <div hidden data-walllnut-build="walllnut-build-20260527-investor-copy-01"></div>
+</body>
+</html>
